@@ -101,10 +101,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('CONVERTED RESULT'), findsOneWidget);
     expect(find.text('Traditional → Modern'), findsOneWidget);
+    expect(find.text('VISUAL BENCHMARKS'), findsOneWidget);
 
     await tester.tap(find.text('Compare').last);
     await tester.pumpAndSettle();
     expect(find.text('COMPARISON SUMMARY'), findsOneWidget);
+    expect(find.text('Live visual scale'), findsOneWidget);
 
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();

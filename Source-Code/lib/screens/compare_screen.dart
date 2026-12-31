@@ -7,6 +7,7 @@ import '../providers/measora_controller.dart';
 import '../theme/brand_identity.dart';
 import '../utils/formatters.dart';
 import '../widgets/section_card.dart';
+import '../widgets/visual_comparison_card.dart';
 
 enum _CompareMode { converter, compare }
 
@@ -301,6 +302,19 @@ class _CompareScreenState extends State<CompareScreen> {
             ],
           ),
         ),
+        const SizedBox(height: 14),
+        VisualComparisonCard(
+          title: 'Single-unit scale comparison',
+          firstLabel: '1 ${from.label}',
+          firstValue: from.toBaseFactor,
+          firstValueText: '${Formatters.number(from.toBaseFactor, decimals: 3)} base',
+          secondLabel: '1 ${to.label}',
+          secondValue: to.toBaseFactor,
+          secondValueText: '${Formatters.number(to.toBaseFactor, decimals: 3)} base',
+          caption: 'Bar lengths compare the real physical size of 1 unit of each system.',
+        ),
+        const SizedBox(height: 18),
+        const TraditionalVsModernGallery(),
         const SizedBox(height: 10),
         Text(
           'Note: Historical regional units (such as Bigha and Padi) vary slightly by district; standard reference factors are shown.',
@@ -402,6 +416,21 @@ class _CompareScreenState extends State<CompareScreen> {
             ],
           ),
         ),
+        const SizedBox(height: 14),
+        VisualComparisonCard(
+          title: 'Live visual scale',
+          firstLabel: 'First value',
+          firstValue: a,
+          firstValueText: '${Formatters.number(a)} $unit',
+          secondLabel: 'Second value',
+          secondValue: b,
+          secondValueText: '${Formatters.number(b)} $unit',
+          caption: ratio > 0
+              ? 'Second value is ${Formatters.number(ratio)}× the first.'
+              : 'Enter positive values to compare bars proportionally.',
+        ),
+        const SizedBox(height: 18),
+        const TraditionalVsModernGallery(),
       ],
     );
   }
