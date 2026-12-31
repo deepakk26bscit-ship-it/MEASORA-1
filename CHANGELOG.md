@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [eeed740] - 2026-12-31 13:12:05 IST
+
+- **Progression**: `ab43791` --> `5e081b6` --> `eeed740`
+- **Old Commit Hash**: `ab43791` (changelog commit: `5e081b6`)
+- **New Commit Hash**: `eeed740`
+- **Timestamp (IST)**: `2026-12-31 13:12:05 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build release APK and AAB`
+
+### Progression Summary
+Added .github/workflows/build-apk.yml GitHub Actions workflow to compile measora-1.0.0.apk and measora-1.0.0.aab in the cloud using Java 17 and Flutter stable.
+Configured automatic artifact upload for both measora-1.0.0-apk and measora-1.0.0-aab on every push to main or manual workflow_dispatch.
+Included conditional Android launcher icon generation from assets/icon.png before release builds.
+Enables generating a real downloadable APK directly from GitHub Actions without needing Flutter installed locally.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this CI workflow commit.
+Commit eeed740 adds automated cloud APK and AAB builds on GitHub Actions since Flutter/Android SDK are not installed locally.
+All prior commits remain cleanly preserved on origin/main.
+Check the GitHub Actions tab after push to download the compiled measora-1.0.0.apk artifact.
+
+---
+
 ## [ab43791] - 2026-12-31 13:10:25 IST
 
 - **Progression**: `a3c50c5` --> `9aafa2a` --> `ab43791`
