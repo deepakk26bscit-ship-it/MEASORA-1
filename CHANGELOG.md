@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [29a8b01] - 2026-12-31 12:39:31 IST
+
+- **Progression**: `87a25d9` --> `322cc6a` --> `29a8b01`
+- **Old Commit Hash**: `87a25d9` (changelog commit: `322cc6a`)
+- **New Commit Hash**: `29a8b01`
+- **Timestamp (IST)**: `2026-12-31 12:39:31 IST`
+- **Commit Message**: `feat(saved): add bookmarks and personalized collections for discoveries`
+
+### Progression Summary
+Created SavedCollection model and persisted bookmarks and personalized collections offline via SharedPreferences in LocalStorageService and MeasoraController (with starter Tamil Nadu Heritage and Favorites collections).
+Upgraded HistoryScreen (Saved tab) with a Records | Bookmarks | Collections SegmentedButton, create/delete collection dialogs, and interactive collection item bottom sheets.
+Added Bookmark toggle and Add-to-Collection bottom sheet buttons to UnitDetailScreen AppBar and wired controller from ExploreScreen and GlobalSearchScreen.
+Expanded widget_test.dart to test Bookmarks, Collections, toggleBookmark, and createCollection.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 29a8b01 delivers bookmarks and personalized collections for saved discoveries.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [87a25d9] - 2026-12-31 12:38:15 IST
 
 - **Progression**: `654657d` --> `63cd3e8` --> `87a25d9`
