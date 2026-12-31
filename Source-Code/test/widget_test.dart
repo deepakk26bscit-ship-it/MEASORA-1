@@ -111,8 +111,16 @@ void main() {
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();
     expect(find.text('VISUAL LEARNING HUB'), findsOneWidget);
+    expect(find.text('Historical Instrument Lab'), findsOneWidget);
     expect(find.text('From Angula to Yojana'), findsOneWidget);
     expect(find.text('Comparing Traditional Land Units'), findsOneWidget);
+
+    await tester.tap(find.text('Historical Instrument Lab'));
+    await tester.pumpAndSettle();
+    expect(find.text('INTERACTIVE SIMULATIONS'), findsOneWidget);
+    expect(find.text('Ghatika-Yantra (Sinking Bowl)'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/brand_identity.dart';
 import '../widgets/section_card.dart';
 import '../widgets/visual_diagrams.dart';
+import 'instrument_lab_screen.dart';
 
 /// Interactive visual learning hub with animated infographics, diagrams,
 /// and practical measurement guides.
@@ -36,13 +37,30 @@ class LearnScreen extends StatelessWidget {
     ),
   ];
 
+  void _openInstrumentLab(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const InstrumentLabScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Learn')),
+      appBar: AppBar(
+        title: const Text('Learn'),
+        actions: [
+          IconButton(
+            tooltip: 'Instrument Lab',
+            onPressed: () => _openInstrumentLab(context),
+            icon: const Icon(Icons.science_outlined),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
         children: [
@@ -84,7 +102,51 @@ class LearnScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
+
+          // Instrument Lab entry card
+          SectionCard(
+            onTap: () => _openInstrumentLab(context),
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: BrandIdentity.goldGradient,
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: const Icon(
+                    Icons.science_outlined,
+                    color: BrandIdentity.midnightIndigo,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Historical Instrument Lab',
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        'Try water clock, caliper & Tulā balance simulations',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
 
           // Infographic 1: Scale Ladder
           SectionCard(
