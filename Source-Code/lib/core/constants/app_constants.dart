@@ -14,4 +14,7 @@ abstract final class AppConstants {
   static const String recentSearchesStorageKey = 'measora_recent_searches_v1';
   static const String bookmarksStorageKey = 'measora_bookmarks_v1';
   static const String collectionsStorageKey = 'measora_collections_v1';
+  static const String displayNameStorageKey = 'measora_display_name_v1';
+  static const String learnerRoleStorageKey = 'measora_learner_role_v1';
+  static const String accentThemeStorageKey = 'measora_accent_theme_v1';
 }

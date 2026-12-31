@@ -25,6 +25,12 @@ abstract interface class LocalStorageService {
   Future<void> saveBookmarks(Set<String> ids);
   Future<List<SavedCollection>> loadCollections();
   Future<void> saveCollections(List<SavedCollection> collections);
+  Future<String> loadDisplayName();
+  Future<void> saveDisplayName(String name);
+  Future<String> loadLearnerRole();
+  Future<void> saveLearnerRole(String role);
+  Future<String> loadAccentTheme();
+  Future<void> saveAccentTheme(String themeId);
 }
 
 /// SharedPreferences-backed implementation of [LocalStorageService].
@@ -194,5 +200,43 @@ class SharedPreferencesStorageService implements LocalStorageService {
     final prefs = await _instance();
     final payload = jsonEncode(collections.map((c) => c.toJson()).toList());
     await prefs.setString(AppConstants.collectionsStorageKey, payload);
+  }
+
+  @override
+  Future<String> loadDisplayName() async {
+    final prefs = await _instance();
+    return prefs.getString(AppConstants.displayNameStorageKey) ??
+        'MEASORA Explorer';
+  }
+
+  @override
+  Future<void> saveDisplayName(String name) async {
+    final prefs = await _instance();
+    await prefs.setString(AppConstants.displayNameStorageKey, name);
+  }
+
+  @override
+  Future<String> loadLearnerRole() async {
+    final prefs = await _instance();
+    return prefs.getString(AppConstants.learnerRoleStorageKey) ??
+        'Heritage & Precision Learner';
+  }
+
+  @override
+  Future<void> saveLearnerRole(String role) async {
+    final prefs = await _instance();
+    await prefs.setString(AppConstants.learnerRoleStorageKey, role);
+  }
+
+  @override
+  Future<String> loadAccentTheme() async {
+    final prefs = await _instance();
+    return prefs.getString(AppConstants.accentThemeStorageKey) ?? 'royal_gold';
+  }
+
+  @override
+  Future<void> saveAccentTheme(String themeId) async {
+    final prefs = await _instance();
+    await prefs.setString(AppConstants.accentThemeStorageKey, themeId);
   }
 }

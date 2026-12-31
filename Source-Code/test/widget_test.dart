@@ -36,6 +36,9 @@ class _InMemoryStorageService implements LocalStorageService {
       createdAt: DateTime(2026, 12, 31),
     ),
   ];
+  String _displayName = 'MEASORA Explorer';
+  String _learnerRole = 'Heritage & Precision Learner';
+  String _accentTheme = 'royal_gold';
 
   @override
   Future<AppResult<List<MeasurementRecord>>> loadRecords() async =>
@@ -96,6 +99,24 @@ class _InMemoryStorageService implements LocalStorageService {
   @override
   Future<void> saveCollections(List<SavedCollection> collections) async =>
       _collections = List.of(collections);
+
+  @override
+  Future<String> loadDisplayName() async => _displayName;
+
+  @override
+  Future<void> saveDisplayName(String name) async => _displayName = name;
+
+  @override
+  Future<String> loadLearnerRole() async => _learnerRole;
+
+  @override
+  Future<void> saveLearnerRole(String role) async => _learnerRole = role;
+
+  @override
+  Future<String> loadAccentTheme() async => _accentTheme;
+
+  @override
+  Future<void> saveAccentTheme(String themeId) async => _accentTheme = themeId;
 }
 
 void main() {
@@ -123,6 +144,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('SAVED CATEGORIES'), findsOneWidget);
     expect(find.text('SUGGESTIONS'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profile & Settings'), findsOneWidget);
+    expect(find.text('Accent Theme'), findsOneWidget);
+    expect(find.text('Royal & Gold'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Explore'), findsOneWidget);
@@ -293,6 +322,12 @@ void main() {
 
     await controller.createCollection('My Study List', 'Saved for review');
     expect(controller.collections.any((c) => c.name == 'My Study List'), isTrue);
+
+    await controller.setDisplayName('Deepak');
+    expect(controller.displayName, 'Deepak');
+
+    await controller.setAccentTheme('emerald');
+    expect(controller.accentThemeId, 'emerald');
 
     await controller.deleteRecord('1');
     expect(controller.records, isEmpty);

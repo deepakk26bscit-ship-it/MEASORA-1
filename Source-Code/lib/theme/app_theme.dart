@@ -2,26 +2,86 @@ import 'package:material_ui/material_ui.dart';
 
 import 'brand_identity.dart';
 
+/// Selectable accent themes available in Profile & Settings.
+enum AppAccentPalette {
+  royalGold(
+    id: 'royal_gold',
+    label: 'Royal & Gold',
+    primaryLight: BrandIdentity.royalPurple,
+    primaryDark: BrandIdentity.champagneGold,
+    secondary: BrandIdentity.burnishedGold,
+    swatch: BrandIdentity.royalPurple,
+  ),
+  emeraldHeritage(
+    id: 'emerald',
+    label: 'Emerald',
+    primaryLight: Color(0xFF0F766E),
+    primaryDark: Color(0xFF99F6E4),
+    secondary: Color(0xFFD4AF37),
+    swatch: Color(0xFF0F766E),
+  ),
+  midnightSapphire(
+    id: 'sapphire',
+    label: 'Sapphire',
+    primaryLight: Color(0xFF1D4ED8),
+    primaryDark: Color(0xFF93C5FD),
+    secondary: Color(0xFFE8CC70),
+    swatch: Color(0xFF1D4ED8),
+  );
+
+  const AppAccentPalette({
+    required this.id,
+    required this.label,
+    required this.primaryLight,
+    required this.primaryDark,
+    required this.secondary,
+    required this.swatch,
+  });
+
+  final String id;
+  final String label;
+  final Color primaryLight;
+  final Color primaryDark;
+  final Color secondary;
+  final Color swatch;
+
+  static AppAccentPalette fromId(String id) {
+    return AppAccentPalette.values.firstWhere(
+      (p) => p.id == id,
+      orElse: () => AppAccentPalette.royalGold,
+    );
+  }
+}
+
 /// Material 3 luxury theme configuration for MEASORA.
 ///
 /// Built with Royal Purple, Deep Indigo, Warm Cream, and Burnished Gold
-/// paired with modern, high-contrast typography.
+/// paired with modern, high-contrast typography and customizable accent themes.
 abstract final class AppTheme {
   static const Color seed = BrandIdentity.royalPurple;
 
-  static ThemeData get light => _buildTheme(Brightness.light);
+  static ThemeData get light => lightFor(AppAccentPalette.royalGold);
+  static ThemeData get dark => darkFor(AppAccentPalette.royalGold);
 
-  static ThemeData get dark => _buildTheme(Brightness.dark);
+  static ThemeData lightFor(AppAccentPalette palette) =>
+      _buildTheme(Brightness.light, palette);
 
-  static ThemeData _buildTheme(Brightness brightness) {
+  static ThemeData darkFor(AppAccentPalette palette) =>
+      _buildTheme(Brightness.dark, palette);
+
+  static ThemeData _buildTheme(
+    Brightness brightness,
+    AppAccentPalette palette,
+  ) {
     final isDark = brightness == Brightness.dark;
     final scaffoldBg =
         isDark ? BrandIdentity.midnightIndigo : BrandIdentity.warmCream;
     final cardColor =
         isDark ? BrandIdentity.darkSurface : BrandIdentity.creamCard;
     final borderColor = isDark
-        ? BrandIdentity.burnishedGold.withValues(alpha: 0.22)
-        : BrandIdentity.burnishedGold.withValues(alpha: 0.28);
+        ? palette.secondary.withValues(alpha: 0.22)
+        : palette.secondary.withValues(alpha: 0.28);
+    final primaryColor = isDark ? palette.primaryDark : palette.primaryLight;
     final primaryText =
         isDark ? BrandIdentity.warmCream : BrandIdentity.deepIndigo;
     final secondaryText = isDark
@@ -29,11 +89,11 @@ abstract final class AppTheme {
         : BrandIdentity.richIndigo.withValues(alpha: 0.72);
 
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: seed,
+      seedColor: palette.primaryLight,
       brightness: brightness,
-      primary: isDark ? BrandIdentity.champagneGold : BrandIdentity.royalPurple,
+      primary: primaryColor,
       onPrimary: isDark ? BrandIdentity.midnightIndigo : Colors.white,
-      secondary: BrandIdentity.burnishedGold,
+      secondary: palette.secondary,
       onSecondary: BrandIdentity.midnightIndigo,
       tertiary: isDark ? BrandIdentity.vividPurple : BrandIdentity.deepIndigo,
       surface: cardColor,
@@ -160,8 +220,8 @@ abstract final class AppTheme {
         backgroundColor:
             isDark ? BrandIdentity.deepIndigo : BrandIdentity.creamCard,
         indicatorColor: isDark
-            ? BrandIdentity.burnishedGold.withValues(alpha: 0.22)
-            : BrandIdentity.royalPurple.withValues(alpha: 0.12),
+            ? palette.secondary.withValues(alpha: 0.22)
+            : palette.primaryLight.withValues(alpha: 0.12),
         elevation: 0,
         height: 70,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -170,28 +230,19 @@ abstract final class AppTheme {
             fontSize: 12,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             letterSpacing: 0.2,
-            color: selected
-                ? (isDark
-                    ? BrandIdentity.champagneGold
-                    : BrandIdentity.royalPurple)
-                : secondaryText,
+            color: selected ? primaryColor : secondaryText,
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
-            color: selected
-                ? (isDark
-                    ? BrandIdentity.champagneGold
-                    : BrandIdentity.royalPurple)
-                : secondaryText,
+            color: selected ? primaryColor : secondaryText,
           );
         }),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
-          selectedBackgroundColor:
-              isDark ? BrandIdentity.burnishedGold : BrandIdentity.royalPurple,
+          selectedBackgroundColor: primaryColor,
           selectedForegroundColor:
               isDark ? BrandIdentity.midnightIndigo : Colors.white,
           side: BorderSide(color: borderColor),
@@ -214,12 +265,7 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(
-            color: isDark
-                ? BrandIdentity.champagneGold
-                : BrandIdentity.royalPurple,
-            width: 1.6,
-          ),
+          borderSide: BorderSide(color: primaryColor, width: 1.6),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,

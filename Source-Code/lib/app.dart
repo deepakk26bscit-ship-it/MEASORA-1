@@ -189,12 +189,14 @@ class _MeasoraAppState extends State<MeasoraApp> {
           );
         }
 
+        final palette = AppAccentPalette.fromId(_controller.accentThemeId);
+
         return MaterialApp(
           navigatorKey: _navigatorKey,
           title: AppConstants.appName,
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.light,
-          darkTheme: AppTheme.dark,
+          theme: AppTheme.lightFor(palette),
+          darkTheme: AppTheme.darkFor(palette),
           themeMode: _controller.themeMode,
           home: AnimatedSwitcher(
             duration: const Duration(milliseconds: 350),

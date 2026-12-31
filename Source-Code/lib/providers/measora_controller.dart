@@ -24,6 +24,9 @@ class MeasoraController extends ChangeNotifier {
   List<String> _recentSearches = const [];
   Set<String> _bookmarks = const {'Angula', 'Ground'};
   List<SavedCollection> _collections = const [];
+  String _displayName = 'MEASORA Explorer';
+  String _learnerRole = 'Heritage & Precision Learner';
+  String _accentThemeId = 'royal_gold';
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -35,6 +38,9 @@ class MeasoraController extends ChangeNotifier {
   List<String> get recentSearches => List.unmodifiable(_recentSearches);
   Set<String> get bookmarks => Set.unmodifiable(_bookmarks);
   List<SavedCollection> get collections => List.unmodifiable(_collections);
+  String get displayName => _displayName;
+  String get learnerRole => _learnerRole;
+  String get accentThemeId => _accentThemeId;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
@@ -55,6 +61,9 @@ class MeasoraController extends ChangeNotifier {
     _recentSearches = await _storage.loadRecentSearches();
     _bookmarks = await _storage.loadBookmarks();
     _collections = await _storage.loadCollections();
+    _displayName = await _storage.loadDisplayName();
+    _learnerRole = await _storage.loadLearnerRole();
+    _accentThemeId = await _storage.loadAccentTheme();
 
     final result = await _storage.loadRecords();
     switch (result) {
@@ -216,5 +225,28 @@ class MeasoraController extends ChangeNotifier {
     _collections = updated;
     notifyListeners();
     await _storage.saveCollections(updated);
+  }
+
+  Future<void> setDisplayName(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    _displayName = trimmed;
+    notifyListeners();
+    await _storage.saveDisplayName(trimmed);
+  }
+
+  Future<void> setLearnerRole(String role) async {
+    final trimmed = role.trim();
+    if (trimmed.isEmpty) return;
+    _learnerRole = trimmed;
+    notifyListeners();
+    await _storage.saveLearnerRole(trimmed);
+  }
+
+  Future<void> setAccentTheme(String themeId) async {
+    if (_accentThemeId == themeId) return;
+    _accentThemeId = themeId;
+    notifyListeners();
+    await _storage.saveAccentTheme(themeId);
   }
 }
