@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [111c2ad] - 2026-12-31 12:44:12 IST
+
+- **Progression**: `8a39805` --> `d941f2f` --> `111c2ad`
+- **Old Commit Hash**: `8a39805` (changelog commit: `d941f2f`)
+- **New Commit Hash**: `111c2ad`
+- **Timestamp (IST)**: `2026-12-31 12:44:12 IST`
+- **Commit Message**: `feat(discoveries): add interesting facts and optional learning reminders`
+
+### Progression Summary
+Extended DiscoveryCatalog with 6 curated InterestingFact entries and deterministic dailyFactForDate(DateTime) rotation.
+Created LearningReminderService and LearningReminderPrefs persisting optional daily reminder toggle, scheduled time, and topic focus offline via SharedPreferences.
+Built DailyDiscoveriesScreen featuring the Fact of the Day hero banner, Learning Reminders card with time picker and topic chips, Interesting Facts list, and Featured Discoveries.
+Linked DailyDiscoveriesScreen from DashboardScreen (See all) and SettingsScreen, and added unit/widget tests in widget_test.dart.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 111c2ad delivers daily discoveries, interesting facts, and optional learning reminders.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [8a39805] - 2026-12-31 12:42:56 IST
 
 - **Progression**: `0234a35` --> `46dc2c9` --> `8a39805`
