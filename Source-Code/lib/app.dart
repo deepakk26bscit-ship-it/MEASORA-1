@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/constants/app_constants.dart';
+import 'core/l10n/app_strings.dart';
 import 'providers/measora_controller.dart';
 import 'routes/app_routes.dart';
 import 'screens/compare_screen.dart';
@@ -122,6 +123,8 @@ class _MeasoraAppState extends State<MeasoraApp> {
           ),
         ];
 
+        final strings = AppStrings.of(_controller.languageCode);
+
         final shell = Scaffold(
           body: PageView(
             controller: _pageController,
@@ -138,31 +141,31 @@ class _MeasoraAppState extends State<MeasoraApp> {
             animationDuration: const Duration(milliseconds: 350),
             selectedIndex: _currentTab.tabIndex,
             onDestinationSelected: (index) => _goToTab(AppTab.values[index]),
-            destinations: const [
+            destinations: [
               NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home_rounded),
-                label: 'Home',
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home_rounded),
+                label: strings.navHome,
               ),
               NavigationDestination(
-                icon: Icon(Icons.explore_outlined),
-                selectedIcon: Icon(Icons.explore_rounded),
-                label: 'Explore',
+                icon: const Icon(Icons.explore_outlined),
+                selectedIcon: const Icon(Icons.explore_rounded),
+                label: strings.navExplore,
               ),
               NavigationDestination(
-                icon: Icon(Icons.compare_arrows_outlined),
-                selectedIcon: Icon(Icons.compare_arrows_rounded),
-                label: 'Compare',
+                icon: const Icon(Icons.compare_arrows_outlined),
+                selectedIcon: const Icon(Icons.compare_arrows_rounded),
+                label: strings.navCompare,
               ),
               NavigationDestination(
-                icon: Icon(Icons.menu_book_outlined),
-                selectedIcon: Icon(Icons.menu_book_rounded),
-                label: 'Learn',
+                icon: const Icon(Icons.menu_book_outlined),
+                selectedIcon: const Icon(Icons.menu_book_rounded),
+                label: strings.navLearn,
               ),
               NavigationDestination(
-                icon: Icon(Icons.bookmark_border_rounded),
-                selectedIcon: Icon(Icons.bookmark_rounded),
-                label: 'Saved',
+                icon: const Icon(Icons.bookmark_border_rounded),
+                selectedIcon: const Icon(Icons.bookmark_rounded),
+                label: strings.navSaved,
               ),
             ],
           ),

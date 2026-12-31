@@ -17,4 +17,5 @@ abstract final class AppConstants {
   static const String displayNameStorageKey = 'measora_display_name_v1';
   static const String learnerRoleStorageKey = 'measora_learner_role_v1';
   static const String accentThemeStorageKey = 'measora_accent_theme_v1';
+  static const String languageCodeStorageKey = 'measora_language_code_v1';
 }

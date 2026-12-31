@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:measora/app.dart';
+import 'package:measora/core/l10n/app_strings.dart';
 import 'package:measora/core/result/app_result.dart';
 import 'package:measora/models/conversion_rates.dart';
 import 'package:measora/models/discovery_item.dart';
@@ -39,6 +40,7 @@ class _InMemoryStorageService implements LocalStorageService {
   String _displayName = 'MEASORA Explorer';
   String _learnerRole = 'Heritage & Precision Learner';
   String _accentTheme = 'royal_gold';
+  String _languageCode = 'en';
 
   @override
   Future<AppResult<List<MeasurementRecord>>> loadRecords() async =>
@@ -117,6 +119,12 @@ class _InMemoryStorageService implements LocalStorageService {
 
   @override
   Future<void> saveAccentTheme(String themeId) async => _accentTheme = themeId;
+
+  @override
+  Future<String> loadLanguageCode() async => _languageCode;
+
+  @override
+  Future<void> saveLanguageCode(String code) async => _languageCode = code;
 }
 
 void main() {
@@ -328,6 +336,11 @@ void main() {
 
     await controller.setAccentTheme('emerald');
     expect(controller.accentThemeId, 'emerald');
+
+    await controller.setLanguageCode('ta');
+    expect(controller.languageCode, 'ta');
+    expect(AppStrings.of('ta').navHome, 'முகப்பு');
+    expect(AppStrings.of('en').navHome, 'Home');
 
     await controller.deleteRecord('1');
     expect(controller.records, isEmpty);

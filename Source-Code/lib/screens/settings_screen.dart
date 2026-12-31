@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
+import '../core/l10n/app_strings.dart';
 import '../models/measurement_record.dart';
 import '../providers/measora_controller.dart';
 import '../theme/app_theme.dart';
@@ -64,10 +65,13 @@ class SettingsScreen extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile & Settings')),
+      appBar: AppBar(
+        title: Text(AppStrings.of(controller.languageCode).profileSettingsTitle),
+      ),
       body: ListenableBuilder(
         listenable: controller,
         builder: (context, _) {
+          final s = AppStrings.of(controller.languageCode);
           final initials = controller.displayName.isNotEmpty
               ? controller.displayName.trim()[0].toUpperCase()
               : 'M';
@@ -155,13 +159,44 @@ class SettingsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
+              // Language Selector (English / Tamil)
+              SectionCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      s.languageTitle,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SegmentedButton<String>(
+                      segments: AppLanguage.values
+                          .map(
+                            (lang) => ButtonSegment<String>(
+                              value: lang.code,
+                              label: Text(lang.nativeName),
+                            ),
+                          )
+                          .toList(),
+                      selected: {controller.languageCode},
+                      onSelectionChanged: (selected) {
+                        controller.setLanguageCode(selected.first);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+
               // Accent Theme Palette Picker
               SectionCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Accent Theme',
+                      s.accentTheme,
                       style: textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),

@@ -27,6 +27,7 @@ class MeasoraController extends ChangeNotifier {
   String _displayName = 'MEASORA Explorer';
   String _learnerRole = 'Heritage & Precision Learner';
   String _accentThemeId = 'royal_gold';
+  String _languageCode = 'en';
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -41,6 +42,7 @@ class MeasoraController extends ChangeNotifier {
   String get displayName => _displayName;
   String get learnerRole => _learnerRole;
   String get accentThemeId => _accentThemeId;
+  String get languageCode => _languageCode;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
@@ -64,6 +66,7 @@ class MeasoraController extends ChangeNotifier {
     _displayName = await _storage.loadDisplayName();
     _learnerRole = await _storage.loadLearnerRole();
     _accentThemeId = await _storage.loadAccentTheme();
+    _languageCode = await _storage.loadLanguageCode();
 
     final result = await _storage.loadRecords();
     switch (result) {
@@ -248,5 +251,12 @@ class MeasoraController extends ChangeNotifier {
     _accentThemeId = themeId;
     notifyListeners();
     await _storage.saveAccentTheme(themeId);
+  }
+
+  Future<void> setLanguageCode(String code) async {
+    if (_languageCode == code) return;
+    _languageCode = code;
+    notifyListeners();
+    await _storage.saveLanguageCode(code);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
+import '../core/l10n/app_strings.dart';
 import '../models/discovery_item.dart';
 import '../models/measurement_record.dart';
 import '../providers/measora_controller.dart';
@@ -115,6 +116,7 @@ class DashboardScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final records = controller.records;
     final isMetric = controller.unitSystem == UnitSystem.metric;
+    final s = AppStrings.of(controller.languageCode);
     const featured = DiscoveryCatalog.featured;
     const discoveries = DiscoveryCatalog.dailyDiscoveries;
 
@@ -139,7 +141,7 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      BrandIdentity.tagline,
+                      s.appTagline,
                       style: textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -197,7 +199,7 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    featured.label,
+                    s.featuredMeasurement,
                     style: textTheme.labelMedium?.copyWith(
                       color: BrandIdentity.champagneGold,
                       letterSpacing: 1.4,
@@ -249,7 +251,7 @@ class DashboardScreen extends StatelessWidget {
                     foregroundColor: BrandIdentity.midnightIndigo,
                   ),
                   icon: const Icon(Icons.straighten, size: 18),
-                  label: const Text('New measurement'),
+                  label: Text(s.newMeasurement),
                 ),
               ],
             ),
@@ -284,7 +286,7 @@ class DashboardScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Daily discoveries',
+                s.dailyDiscoveries,
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -295,7 +297,7 @@ class DashboardScreen extends StatelessWidget {
                     builder: (_) => const DailyDiscoveriesScreen(),
                   ),
                 ),
-                child: const Text('See all'),
+                child: Text(s.seeAll),
               ),
             ],
           ),

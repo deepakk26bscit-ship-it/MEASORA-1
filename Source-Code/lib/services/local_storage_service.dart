@@ -31,6 +31,8 @@ abstract interface class LocalStorageService {
   Future<void> saveLearnerRole(String role);
   Future<String> loadAccentTheme();
   Future<void> saveAccentTheme(String themeId);
+  Future<String> loadLanguageCode();
+  Future<void> saveLanguageCode(String code);
 }
 
 /// SharedPreferences-backed implementation of [LocalStorageService].
@@ -238,5 +240,17 @@ class SharedPreferencesStorageService implements LocalStorageService {
   Future<void> saveAccentTheme(String themeId) async {
     final prefs = await _instance();
     await prefs.setString(AppConstants.accentThemeStorageKey, themeId);
+  }
+
+  @override
+  Future<String> loadLanguageCode() async {
+    final prefs = await _instance();
+    return prefs.getString(AppConstants.languageCodeStorageKey) ?? 'en';
+  }
+
+  @override
+  Future<void> saveLanguageCode(String code) async {
+    final prefs = await _instance();
+    await prefs.setString(AppConstants.languageCodeStorageKey, code);
   }
 }
