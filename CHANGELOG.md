@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ab43791] - 2026-12-31 13:10:25 IST
+
+- **Progression**: `a3c50c5` --> `9aafa2a` --> `ab43791`
+- **Old Commit Hash**: `a3c50c5` (changelog commit: `9aafa2a`)
+- **New Commit Hash**: `ab43791`
+- **Timestamp (IST)**: `2026-12-31 13:10:25 IST`
+- **Commit Message**: `chore(release): finalize MEASORA docs and APK/AAB build script`
+
+### Progression Summary
+Finalized README.md with the complete MEASORA v1.0.0 feature overview, architecture tree, Tamil and English support, and release build guide.
+Updated apk/README.md with exact commands for producing and installing measora-1.0.0.apk and measora-1.0.0.aab.
+Added Source-Code/build_release.ps1 to automate icon generation, analyze, test, APK/AAB builds, and artifact copying into apk/.
+Documented transparently that Flutter/Dart/Java/Android SDK are not installed on this machine, so APK/AAB compilation must run on a Flutter-enabled environment.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this final milestone.
+Commit ab43791 finalizes MEASORA documentation and release automation scripts for the complete source repository.
+All prior commits across the entire MEASORA build remain cleanly preserved on origin/main.
+Binary APK and AAB files were not fabricated or compiled locally because Flutter/Android SDKs are unavailable on this host.
+
+---
+
 ## [a3c50c5] - 2026-12-31 13:09:23 IST
 
 - **Progression**: `a780598` --> `1f9561a` --> `a3c50c5`
