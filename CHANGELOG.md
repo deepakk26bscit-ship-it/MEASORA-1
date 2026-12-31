@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [84c6852] - 2026-12-31 15:30:45 IST
+
+- **Progression**: `cbb0935` --> `3d31fa7` --> `84c6852`
+- **Old Commit Hash**: `cbb0935` (changelog commit: `3d31fa7`)
+- **New Commit Hash**: `84c6852`
+- **Timestamp (IST)**: `2026-12-31 15:30:45 IST`
+- **Commit Message**: `docs(readme): update ID, description, features, end users, explanation and workflow`
+
+### Progression Summary
+Updated README.md with complete MEASORA app details including App Name, App/Package ID (com.measora.app), Description, Target End Users table, architectural Explanation, full Features list, and a Mermaid App & User Workflow diagram.
+Recorded verified quality checks (0 flutter analyze issues, 9/9 passing flutter test results, generated launcher icons, and compiled apk/measora-1.0.0.apk at 51.30 MB).
+Removed the outdated note claiming SDKs were unavailable and added direct adb install instructions.
+
+### Keylogger Report
+The local keylogger logs in setup/keylogger/Windows/logs/ remain untracked and excluded from the commit.
+Commit 84c6852 delivers the complete updated README.md tailored specifically to the MEASORA application.
+Both the README commit and this changelog commit are pushed to origin/main.
+
+---
+
 ## [cbb0935] - 2026-12-31 15:28:46 IST
 
 - **Progression**: `9e49fb1` --> `97dc818` --> `cbb0935`
