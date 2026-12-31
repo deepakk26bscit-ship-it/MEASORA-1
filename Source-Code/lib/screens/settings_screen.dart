@@ -7,6 +7,7 @@ import '../providers/measora_controller.dart';
 import '../theme/app_theme.dart';
 import '../theme/brand_identity.dart';
 import '../widgets/section_card.dart';
+import 'content_manager_screen.dart';
 import 'daily_discoveries_screen.dart';
 import 'offline_library_screen.dart';
 
@@ -318,6 +319,42 @@ class SettingsScreen extends StatelessWidget {
                           ),
                           Text(
                             'Set an optional daily study nudge',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right_rounded),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+
+              // Content Manager
+              SectionCard(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ContentManagerScreen(),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.edit_note_rounded, color: colors.secondary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Content manager (CMS)',
+                            style: textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            'Add, update, version & export educational entries',
                             style: textTheme.bodySmall?.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
