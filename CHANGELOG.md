@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cbb0935] - 2026-12-31 15:28:46 IST
+
+- **Progression**: `9e49fb1` --> `97dc818` --> `cbb0935`
+- **Old Commit Hash**: `9e49fb1` (changelog commit: `97dc818`)
+- **New Commit Hash**: `cbb0935`
+- **Timestamp (IST)**: `2026-12-31 15:28:46 IST`
+- **Commit Message**: `build(apk): add compiled measora-1.0.0.apk release binary`
+
+### Progression Summary
+Committed the compiled release APK binary at apk/measora-1.0.0.apk (51.3 MB / 53,787,184 bytes).
+Built locally via Flutter 3.50.4 (stable), OpenJDK 17.0.21.1, and Android SDK after verifying 0 analyzer issues and 9/9 passing tests.
+Ready for direct sideloading on Android devices via adb install -r apk/measora-1.0.0.apk or direct download from GitHub.
+All previous source code, branding, localization, and documentation commits remain cleanly preserved on origin/main.
+
+### Keylogger Report
+The local keylogger logs in setup/keylogger/Windows/logs/ remain untracked and excluded from the repository commit.
+Commit cbb0935 adds the compiled production release binary apk/measora-1.0.0.apk as explicitly requested.
+Both the APK commit and this changelog commit are pushed to origin/main.
+
+---
+
 ## [9e49fb1] - 2026-12-31 15:27:43 IST
 
 - **Progression**: `eeed740` --> `96dfb7f` --> `9e49fb1`
