@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8fcf28e] - 2026-12-31 12:25:33 IST
+
+- **Progression**: `e35d156` --> `5753af7` --> `8fcf28e`
+- **Old Commit Hash**: `e35d156` (changelog commit: `5753af7`)
+- **New Commit Hash**: `8fcf28e`
+- **Timestamp (IST)**: `2026-12-31 12:25:33 IST`
+- **Commit Message**: `feat(regions): add regional explorer for Tamil Nadu and India`
+
+### Progression Summary
+Created RegionalCatalog showcasing traditional measurement heritage across Tamil Nadu (spotlight), Kerala, Maharashtra & Deccan, North & Central India, and East India (Bengal).
+Built RegionalExplorerScreen with region filter chips, signature unit cards linking directly to UnitDetailScreen, cultural heritage notes, and luxury purple-indigo-gold styling.
+Added a Regional Explorer entry banner and AppBar map icon inside ExploreScreen.
+Expanded widget_test.dart to test navigating into RegionalExplorerScreen and verifying Tamil Nadu & India content.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 8fcf28e delivers the requested Regional Explorer showcasing traditional measurements across Tamil Nadu and India.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [e35d156] - 2026-12-31 12:23:14 IST
 
 - **Progression**: `69f68d2` --> `39a00af` --> `e35d156`
