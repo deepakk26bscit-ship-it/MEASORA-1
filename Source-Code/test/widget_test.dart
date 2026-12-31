@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:measora/app.dart';
 import 'package:measora/core/result/app_result.dart';
+import 'package:measora/models/conversion_rates.dart';
+import 'package:measora/models/indian_unit_system.dart';
 import 'package:measora/models/measurement_record.dart';
 import 'package:measora/providers/measora_controller.dart';
 import 'package:measora/services/local_storage_service.dart';
@@ -97,6 +99,11 @@ void main() {
 
     await tester.tap(find.text('Compare'));
     await tester.pumpAndSettle();
+    expect(find.text('CONVERTED RESULT'), findsOneWidget);
+    expect(find.text('Traditional → Modern'), findsOneWidget);
+
+    await tester.tap(find.text('Compare').last);
+    await tester.pumpAndSettle();
     expect(find.text('COMPARISON SUMMARY'), findsOneWidget);
 
     await tester.tap(find.text('Learn'));
@@ -183,5 +190,23 @@ void main() {
     expect(Formatters.positiveNumberValidator(''), isNotNull);
     expect(Formatters.positiveNumberValidator('-3'), isNotNull);
     expect(Formatters.positiveNumberValidator('5.5'), isNull);
+  });
+
+  test('ConversionCatalog converts traditional Indian units accurately', () {
+    final ground = ConversionCatalog.traditionalUnits[IndianUnitCategory.area]!
+        .firstWhere((u) => u.symbol == 'ground');
+    final sqFt = ConversionCatalog.modernUnits[IndianUnitCategory.area]!
+        .firstWhere((u) => u.symbol == 'sq ft');
+    final result = ConversionCatalog.convert(value: 1, from: ground, to: sqFt);
+    expect(result, closeTo(2400, 1.0));
+
+    final ghati = ConversionCatalog.traditionalUnits[IndianUnitCategory.time]!
+        .firstWhere((u) => u.symbol == 'ghati');
+    final minutes = ConversionCatalog.modernUnits[IndianUnitCategory.time]!
+        .firstWhere((u) => u.symbol == 'min');
+    expect(
+      ConversionCatalog.convert(value: 2.5, from: ghati, to: minutes),
+      closeTo(60, 0.01),
+    );
   });
 }
