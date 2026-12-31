@@ -134,6 +134,17 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Cultural Stories'));
+    await tester.pumpAndSettle();
+    expect(find.text('HERITAGE ANTHOLOGY'), findsOneWidget);
+    await tester.tap(find.text('The Temple Granary of Thanjavur'));
+    await tester.pumpAndSettle();
+    expect(find.text('KEY TAKEAWAY'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();
     expect(find.text('No saved measurements'), findsOneWidget);

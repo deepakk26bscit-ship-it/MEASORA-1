@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/brand_identity.dart';
 import '../widgets/section_card.dart';
 import '../widgets/visual_diagrams.dart';
+import 'cultural_stories_screen.dart';
 import 'instrument_lab_screen.dart';
 import 'quiz_screen.dart';
 
@@ -54,6 +55,14 @@ class LearnScreen extends StatelessWidget {
     );
   }
 
+  void _openStories(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const CulturalStoriesScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -63,6 +72,11 @@ class LearnScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Learn'),
         actions: [
+          IconButton(
+            tooltip: 'Cultural Stories',
+            onPressed: () => _openStories(context),
+            icon: const Icon(Icons.auto_stories_outlined),
+          ),
           IconButton(
             tooltip: 'Knowledge Quiz',
             onPressed: () => _openQuiz(context),
@@ -193,6 +207,50 @@ class LearnScreen extends StatelessWidget {
                       ),
                       Text(
                         '3 levels with scores & instant feedback',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // Cultural Stories entry card
+          SectionCard(
+            onTap: () => _openStories(context),
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: BrandIdentity.goldGradient,
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: const Icon(
+                    Icons.auto_stories_outlined,
+                    color: BrandIdentity.midnightIndigo,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Cultural Stories',
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        'Illustrated reads on heritage practices',
                         style: textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
                         ),
