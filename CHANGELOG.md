@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [69f68d2] - 2026-12-31 12:19:19 IST
+
+- **Progression**: `001ecc1` --> `552f7f1` --> `69f68d2`
+- **Old Commit Hash**: `001ecc1` (changelog commit: `552f7f1`)
+- **New Commit Hash**: `69f68d2`
+- **Timestamp (IST)**: `2026-12-31 12:19:19 IST`
+- **Commit Message**: `feat(details): add detailed unit pages with origins, uses, history and examples`
+
+### Progression Summary
+Enriched all 19 IndianUnit entries with structured origin, uses, history, and real-world examples/conversions fields.
+Created dedicated UnitDetailScreen with luxury purple-indigo-gold hero card, modern equivalent readout, and organized sections for Origin & Etymology, Traditional & Modern Uses, History & Context, and Examples & Conversions.
+Updated ExploreScreen so tapping any measurement card smoothly navigates to its dedicated UnitDetailScreen.
+Expanded widget_test.dart to tap Angula and verify all four detail sections before navigating back.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 69f68d2 delivers dedicated detailed pages explaining origins, uses, history, and examples for every traditional Indian measurement unit.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [001ecc1] - 2026-12-31 12:15:08 IST
 
 - **Progression**: `988eb76` --> `d1cdf24` --> `001ecc1`
