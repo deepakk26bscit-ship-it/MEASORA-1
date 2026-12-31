@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e687267] - 2026-12-31 11:10:48 IST
+
+- **Progression**: `0b0bdc7` --> `b6173a2` --> `e687267`
+- **Old Commit Hash**: `0b0bdc7` (changelog commit: `b6173a2`)
+- **New Commit Hash**: `e687267`
+- **Timestamp (IST)**: `2026-12-31 11:10:48 IST`
+- **Commit Message**: `feat(branding): add MEASORA logo, app icon, brand identity and splash screen`
+
+### Progression Summary
+Created a unique MEASORA 1024x1024 PNG app icon (assets/icon.png) featuring a Swiss-geometric caliper M monogram with mint-aqua ruler ticks and crosshair on a deep teal gradient.
+Added BrandIdentity color/gradient tokens, scalable vector MeasoraLogo widget (CustomPainter), and an animated SplashScreen that transitions smoothly into the main app shell.
+Updated AppTheme, DashboardScreen header, Android native launch_background.xml / colors.xml, and adaptive flutter_launcher_icons config in pubspec.yaml.
+Documented the visual system in BRANDING.md and added a widget test verifying SplashScreen branding and transition.
+
+### Keylogger Report
+The newest log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log captures the request to design a unique MEASORA logo, custom app icon, brand identity, and splash screen and commit/push to GitHub.
+The log matches the exact deliverables in commit e687267 (assets/icon.png, brand_identity.dart, measora_logo.dart, splash_screen.dart, BRANDING.md, and Android launch resources).
+Earlier keylogger context in 2026-12-31__10-45-26.log covers repository creation and the initial project setup prompt.
+Flutter/Dart SDK is not installed on this machine, so dart run flutter_launcher_icons, flutter analyze, and flutter test could not be run locally.
+
+---
+
 ## [0b0bdc7] - 2026-12-31 11:08:02 IST
 
 - **Progression**: `dfacfa7` --> `0b0bdc7`
