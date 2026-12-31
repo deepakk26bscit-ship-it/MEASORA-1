@@ -37,7 +37,7 @@ abstract interface class LocalStorageService {
 
 /// SharedPreferences-backed implementation of [LocalStorageService].
 class SharedPreferencesStorageService implements LocalStorageService {
-  SharedPreferencesStorageService({SharedPreferences? prefs}) : _prefs = prefs;
+  SharedPreferencesStorageService({this._prefs});
 
   SharedPreferences? _prefs;
 

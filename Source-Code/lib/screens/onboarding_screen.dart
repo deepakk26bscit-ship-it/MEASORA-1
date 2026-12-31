@@ -145,54 +145,58 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       .withValues(alpha: 0.35),
                                 ),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    slide.eyebrow,
-                                    style: textTheme.labelMedium?.copyWith(
-                                      color: BrandIdentity.mutedGold,
-                                      letterSpacing: 1.5,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    slide.title,
-                                    style: textTheme.headlineSmall?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                      height: 1.2,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Text(
-                                    slide.description,
-                                    style: textTheme.bodyMedium?.copyWith(
-                                      color: colors.onSurfaceVariant,
-                                      height: 1.45,
-                                    ),
-                                  ),
-                                  const Spacer(),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: colors.secondary
-                                          .withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Text(
-                                      slide.factLabel,
-                                      style: textTheme.bodySmall?.copyWith(
-                                        color: isDark
-                                            ? BrandIdentity.champagneGold
-                                            : BrandIdentity.deepIndigo,
-                                        fontWeight: FontWeight.w600,
+                              child: SingleChildScrollView(
+                                physics: const BouncingScrollPhysics(),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      slide.eyebrow,
+                                      style: textTheme.labelMedium?.copyWith(
+                                        color: BrandIdentity.mutedGold,
+                                        letterSpacing: 1.5,
                                       ),
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      slide.title,
+                                      style: textTheme.headlineSmall?.copyWith(
+                                        fontWeight: FontWeight.w800,
+                                        height: 1.2,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      slide.description,
+                                      style: textTheme.bodyMedium?.copyWith(
+                                        color: colors.onSurfaceVariant,
+                                        height: 1.45,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 14),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: colors.secondary
+                                            .withValues(alpha: 0.12),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Text(
+                                        slide.factLabel,
+                                        style: textTheme.bodySmall?.copyWith(
+                                          color: isDark
+                                              ? BrandIdentity.champagneGold
+                                              : BrandIdentity.deepIndigo,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

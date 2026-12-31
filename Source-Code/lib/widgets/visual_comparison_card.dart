@@ -22,7 +22,7 @@ class VisualComparisonCard extends StatelessWidget {
   final double firstValue;
   final String firstValueText;
   final String secondLabel;
-  final String secondValue;
+  final double secondValue;
   final String secondValueText;
   final String? caption;
 

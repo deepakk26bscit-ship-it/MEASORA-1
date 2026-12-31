@@ -38,7 +38,7 @@ class OfflinePackSnapshot {
 /// Persists user preferences for offline access to educational materials
 /// and vector illustrations using [SharedPreferences].
 class OfflinePackService {
-  OfflinePackService({SharedPreferences? prefs}) : _prefs = prefs;
+  OfflinePackService({this._prefs});
 
   SharedPreferences? _prefs;
 

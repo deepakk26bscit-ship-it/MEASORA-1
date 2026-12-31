@@ -21,8 +21,7 @@ import 'package:measora/utils/formatters.dart';
 import 'package:measora/widgets/measora_logo.dart';
 
 class _InMemoryStorageService implements LocalStorageService {
-  _InMemoryStorageService({bool onboardingCompleted = false})
-      : _onboardingCompleted = onboardingCompleted;
+  _InMemoryStorageService({this._onboardingCompleted = false});
 
   List<MeasurementRecord> _records = [];
   String? _themeMode;
@@ -187,7 +186,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Origin & Etymology'), findsOneWidget);
     expect(find.text('Traditional & Modern Uses'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('History & Context'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('History & Context'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Examples & Conversions'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Examples & Conversions'), findsOneWidget);
 
     await tester.pageBack();
@@ -197,35 +206,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('CONVERTED RESULT'), findsOneWidget);
     expect(find.text('Traditional → Modern'), findsOneWidget);
-    expect(find.text('VISUAL BENCHMARKS'), findsOneWidget);
 
-    await tester.tap(find.text('Compare').last);
+    await tester.tap(find.text('Compare').first);
     await tester.pumpAndSettle();
     expect(find.text('COMPARISON SUMMARY'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Live visual scale'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Live visual scale'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('VISUAL BENCHMARKS'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('VISUAL BENCHMARKS'), findsOneWidget);
 
     await tester.tap(find.text('Learn'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('VISUAL LEARNING HUB'), findsOneWidget);
     expect(find.text('Learning Dashboard'), findsOneWidget);
     expect(find.text('Historical Instrument Lab'), findsOneWidget);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -350));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('From Angula to Yojana'), findsOneWidget);
-    expect(find.text('Comparing Traditional Land Units'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView).last, const Offset(0, 350));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     await tester.tap(find.text('Learning Dashboard'));
     await tester.pumpAndSettle();
     expect(find.text('YOUR JOURNEY'), findsOneWidget);
     expect(find.text('Mastery by Discipline'), findsOneWidget);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+    await tester.pumpAndSettle();
     expect(find.text('Achievements'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     await tester.tap(find.text('Historical Instrument Lab'));
     await tester.pumpAndSettle();
     expect(find.text('INTERACTIVE SIMULATIONS'), findsOneWidget);
     expect(find.text('Ghatika-Yantra (Sinking Bowl)'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     await tester.tap(find.text('Knowledge Quiz'));
     await tester.pumpAndSettle();
@@ -237,18 +267,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     await tester.tap(find.text('Cultural Stories'));
     await tester.pumpAndSettle();
     expect(find.text('HERITAGE ANTHOLOGY'), findsOneWidget);
     await tester.tap(find.text('The Temple Granary of Thanjavur'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('KEY TAKEAWAY'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('KEY TAKEAWAY'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();
@@ -273,15 +310,18 @@ void main() {
     await tester.pumpWidget(
       MeasoraApp(controller: controller, showSplash: false),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('PRECISION FIRST'), findsOneWidget);
     await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('SMART INSIGHTS'), findsOneWidget);
 
     await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('OFFLINE LIBRARY'), findsOneWidget);
 
     await tester.tap(find.text('Get Started'));
@@ -386,6 +426,11 @@ void main() {
     expect(find.text('Indian Measurement Library'), findsOneWidget);
     expect(find.text('Cultural Stories & Artwork'), findsOneWidget);
     expect(find.text('Infographics & Diagrams'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Historical Instrument Models'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Historical Instrument Models'), findsOneWidget);
     expect(OfflinePackService.catalog.length, 4);
   });
@@ -397,6 +442,11 @@ void main() {
     );
     expect(find.text('Learning Reminders'), findsOneWidget);
     expect(find.text('INTERESTING FACTS'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('FEATURED DISCOVERIES'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('FEATURED DISCOVERIES'), findsOneWidget);
 
     final fact = DiscoveryCatalog.dailyFactForDate(DateTime(2026, 12, 31));

@@ -10,7 +10,7 @@ import '../models/indian_unit_system.dart';
 /// Offline structured content management service for creating, editing,
 /// versioning, and exporting MEASORA educational materials.
 class ContentManagerService {
-  ContentManagerService({SharedPreferences? prefs}) : _prefs = prefs;
+  ContentManagerService({this._prefs});
 
   SharedPreferences? _prefs;
 

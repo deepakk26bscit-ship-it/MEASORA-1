@@ -38,7 +38,7 @@ class LearningReminderPrefs {
 
 /// Offline persistence for optional daily learning reminders.
 class LearningReminderService {
-  LearningReminderService({SharedPreferences? prefs}) : _prefs = prefs;
+  LearningReminderService({this._prefs});
 
   SharedPreferences? _prefs;
 
