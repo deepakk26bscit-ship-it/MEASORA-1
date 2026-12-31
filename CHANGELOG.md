@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [001ecc1] - 2026-12-31 12:15:08 IST
+
+- **Progression**: `988eb76` --> `d1cdf24` --> `001ecc1`
+- **Old Commit Hash**: `988eb76` (changelog commit: `d1cdf24`)
+- **New Commit Hash**: `001ecc1`
+- **Timestamp (IST)**: `2026-12-31 12:15:08 IST`
+- **Commit Message**: `feat(library): add organized traditional Indian measurement systems library`
+
+### Progression Summary
+Created IndianUnitLibrary (19 curated traditional Indian units across Length, Area, Volume, Weight, and Time) with Sanskrit/regional labels, modern equivalents, and historical notes.
+Upgraded ExploreScreen into a searchable, category-filterable Indian Measurement Library featuring purple-indigo-gold cards and interactive detail bottom sheets.
+Added ChoiceChip filters (All, Length, Area, Volume, Weight, Time), search input with clear control, empty state fallback, and quick Log measurement action.
+Updated widget_test.dart to assert rendering of Indian Measurement Library and Angula.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 001ecc1 delivers the requested organized library of traditional Indian measurement systems inside the Explore tab.
+All prior commits (setup, branding, premium UI, navigation, onboarding, Home dashboard) remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [988eb76] - 2026-12-31 12:13:36 IST
 
 - **Progression**: `6ad7d5b` --> `3ad25c4` --> `988eb76`
