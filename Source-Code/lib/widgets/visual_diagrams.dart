@@ -39,11 +39,13 @@ class _BodyScaleDiagramState extends State<BodyScaleDiagram>
     return SizedBox(
       height: widget.height,
       width: double.infinity,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) => CustomPaint(
-          painter: _BodyScalePainter(
-            progress: Curves.easeInOut.transform(_controller.value),
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) => CustomPaint(
+            painter: _BodyScalePainter(
+              progress: Curves.easeInOut.transform(_controller.value),
+            ),
           ),
         ),
       ),
@@ -175,11 +177,13 @@ class _LandAreaDiagramState extends State<LandAreaDiagram>
     return SizedBox(
       height: widget.height,
       width: double.infinity,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) => CustomPaint(
-          painter: _LandAreaPainter(
-            progress: Curves.easeInOut.transform(_controller.value),
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) => CustomPaint(
+            painter: _LandAreaPainter(
+              progress: Curves.easeInOut.transform(_controller.value),
+            ),
           ),
         ),
       ),
@@ -349,10 +353,12 @@ class _DayWheelDiagramState extends State<DayWheelDiagram>
     return SizedBox(
       width: widget.size,
       height: widget.size,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) => CustomPaint(
-          painter: _DayWheelPainter(angle: _controller.value * 2 * math.pi),
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) => CustomPaint(
+            painter: _DayWheelPainter(angle: _controller.value * 2 * math.pi),
+          ),
         ),
       ),
     );

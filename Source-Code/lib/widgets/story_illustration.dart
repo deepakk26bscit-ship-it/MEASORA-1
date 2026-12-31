@@ -18,14 +18,16 @@ class StoryIllustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Container(
-        height: height,
-        width: double.infinity,
-        decoration: const BoxDecoration(gradient: BrandIdentity.brandGradient),
-        child: CustomPaint(
-          painter: _StoryArtPainter(type: type),
+    return RepaintBoundary(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          height: height,
+          width: double.infinity,
+          decoration: const BoxDecoration(gradient: BrandIdentity.brandGradient),
+          child: CustomPaint(
+            painter: _StoryArtPainter(type: type),
+          ),
         ),
       ),
     );

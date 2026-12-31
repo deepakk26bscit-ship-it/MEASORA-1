@@ -178,6 +178,7 @@ class _CompareScreenState extends State<CompareScreen> {
               ),
               const SizedBox(height: 14),
               DropdownButtonFormField<int>(
+                key: ValueKey('from_${_category.name}_$_traditionalToModern'),
                 initialValue: _traditionalToModern ? _tradIndex : _modernIndex,
                 decoration: InputDecoration(
                   labelText: _traditionalToModern
@@ -208,6 +209,7 @@ class _CompareScreenState extends State<CompareScreen> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<int>(
+                key: ValueKey('to_${_category.name}_$_traditionalToModern'),
                 initialValue: _traditionalToModern ? _modernIndex : _tradIndex,
                 decoration: InputDecoration(
                   labelText: _traditionalToModern

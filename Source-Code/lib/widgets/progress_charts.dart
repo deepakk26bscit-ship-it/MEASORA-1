@@ -26,34 +26,36 @@ class OverallProgressRing extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: clamped),
-        duration: const Duration(milliseconds: 650),
-        curve: Curves.easeOutCubic,
-        builder: (context, value, _) => CustomPaint(
-          painter: _ProgressRingPainter(progress: value),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '$percent%',
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: BrandIdentity.warmCream,
+      child: RepaintBoundary(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: clamped),
+          duration: const Duration(milliseconds: 650),
+          curve: Curves.easeOutCubic,
+          builder: (context, value, _) => CustomPaint(
+            painter: _ProgressRingPainter(progress: value),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '$percent%',
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: BrandIdentity.warmCream,
+                    ),
                   ),
-                ),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: BrandIdentity.softCream.withValues(alpha: 0.78),
-                    letterSpacing: 0.4,
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: BrandIdentity.softCream.withValues(alpha: 0.78),
+                      letterSpacing: 0.4,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

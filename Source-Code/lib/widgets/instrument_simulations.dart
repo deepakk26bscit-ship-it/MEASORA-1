@@ -27,14 +27,18 @@ class _GhatikaYantraSimulationState extends State<GhatikaYantraSimulation>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
-    )..addListener(() {
+    )
+      ..addListener(() {
+        if (!mounted) return;
         setState(() {
           _progress = _controller.value;
-          if (_controller.isCompleted) {
-            _completedGhatis += 1;
-            _controller.forward(from: 0);
-          }
         });
+      })
+      ..addStatusListener((status) {
+        if (status == AnimationStatus.completed && mounted) {
+          setState(() => _completedGhatis += 1);
+          _controller.forward(from: 0);
+        }
       });
   }
 
@@ -89,8 +93,10 @@ class _GhatikaYantraSimulationState extends State<GhatikaYantraSimulation>
           SizedBox(
             height: 150,
             width: double.infinity,
-            child: CustomPaint(
-              painter: _GhatikaPainter(progress: _progress),
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _GhatikaPainter(progress: _progress),
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -285,8 +291,10 @@ class _AngulaCaliperSimulationState extends State<AngulaCaliperSimulation> {
           SizedBox(
             height: 110,
             width: double.infinity,
-            child: CustomPaint(
-              painter: _CaliperPainter(fraction: hastaFraction),
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _CaliperPainter(fraction: hastaFraction),
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -468,8 +476,10 @@ class _TolaBalanceSimulationState extends State<TolaBalanceSimulation> {
           SizedBox(
             height: 136,
             width: double.infinity,
-            child: CustomPaint(
-              painter: _BalancePainter(tilt: tiltRadians),
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _BalancePainter(tilt: tiltRadians),
+              ),
             ),
           ),
           Text(

@@ -42,20 +42,22 @@ class _OnboardingIllustrationState extends State<OnboardingIllustration>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) {
-        final t = Curves.easeInOut.transform(_controller.value);
-        return CustomPaint(
-          size: Size.square(widget.size),
-          painter: switch (widget.type) {
-            OnboardingArtworkType.precision => _PrecisionPainter(progress: t),
-            OnboardingArtworkType.compare => _ComparePainter(progress: t),
-            OnboardingArtworkType.learnAndSave =>
-              _LearnAndSavePainter(progress: t),
-          },
-        );
-      },
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) {
+          final t = Curves.easeInOut.transform(_controller.value);
+          return CustomPaint(
+            size: Size.square(widget.size),
+            painter: switch (widget.type) {
+              OnboardingArtworkType.precision => _PrecisionPainter(progress: t),
+              OnboardingArtworkType.compare => _ComparePainter(progress: t),
+              OnboardingArtworkType.learnAndSave =>
+                _LearnAndSavePainter(progress: t),
+            },
+          );
+        },
+      ),
     );
   }
 }
