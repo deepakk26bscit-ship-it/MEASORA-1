@@ -16,12 +16,14 @@ class DashboardScreen extends StatelessWidget {
     required this.controller,
     required this.onStartMeasure,
     required this.onOpenSaved,
+    this.onOpenSearch,
     this.onOpenSettings,
   });
 
   final MeasoraController controller;
   final VoidCallback onStartMeasure;
   final VoidCallback onOpenSaved;
+  final VoidCallback? onOpenSearch;
   final VoidCallback? onOpenSettings;
 
   void _showDiscoverySheet(BuildContext context, DailyDiscovery item) {
@@ -144,6 +146,12 @@ class DashboardScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              if (onOpenSearch != null)
+                IconButton(
+                  tooltip: 'Global Search',
+                  onPressed: onOpenSearch,
+                  icon: const Icon(Icons.search_rounded),
+                ),
               if (onOpenSettings != null)
                 IconButton(
                   tooltip: 'Settings',

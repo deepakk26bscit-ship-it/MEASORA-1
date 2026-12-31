@@ -19,6 +19,8 @@ class MeasoraController extends ChangeNotifier {
   UnitSystem _unitSystem = UnitSystem.metric;
   ThemeMode _themeMode = ThemeMode.system;
   bool _hasCompletedOnboarding = false;
+  Set<String> _savedCategories = const {'Area', 'Length'};
+  List<String> _recentSearches = const [];
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -26,6 +28,8 @@ class MeasoraController extends ChangeNotifier {
   UnitSystem get unitSystem => _unitSystem;
   ThemeMode get themeMode => _themeMode;
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
+  Set<String> get savedCategories => Set.unmodifiable(_savedCategories);
+  List<String> get recentSearches => List.unmodifiable(_recentSearches);
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
@@ -42,6 +46,8 @@ class MeasoraController extends ChangeNotifier {
     };
     _unitSystem = await _storage.loadUnitSystem();
     _hasCompletedOnboarding = await _storage.loadOnboardingCompleted();
+    _savedCategories = await _storage.loadSavedCategories();
+    _recentSearches = await _storage.loadRecentSearches();
 
     final result = await _storage.loadRecords();
     switch (result) {
@@ -118,5 +124,35 @@ class MeasoraController extends ChangeNotifier {
     _hasCompletedOnboarding = false;
     notifyListeners();
     await _storage.saveOnboardingCompleted(false);
+  }
+
+  bool isCategorySaved(String category) => _savedCategories.contains(category);
+
+  Future<void> toggleSavedCategory(String category) async {
+    final updated = Set<String>.from(_savedCategories);
+    if (!updated.remove(category)) {
+      updated.add(category);
+    }
+    _savedCategories = updated;
+    notifyListeners();
+    await _storage.saveSavedCategories(updated);
+  }
+
+  Future<void> addRecentSearch(String query) async {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return;
+    final updated = [
+      trimmed,
+      ..._recentSearches.where((q) => q.toLowerCase() != trimmed.toLowerCase()),
+    ].take(8).toList(growable: false);
+    _recentSearches = updated;
+    notifyListeners();
+    await _storage.saveRecentSearches(updated);
+  }
+
+  Future<void> clearRecentSearches() async {
+    _recentSearches = const [];
+    notifyListeners();
+    await _storage.saveRecentSearches(const []);
   }
 }

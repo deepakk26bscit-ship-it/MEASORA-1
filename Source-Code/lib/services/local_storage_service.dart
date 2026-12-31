@@ -16,6 +16,10 @@ abstract interface class LocalStorageService {
   Future<void> saveUnitSystem(UnitSystem system);
   Future<bool> loadOnboardingCompleted();
   Future<void> saveOnboardingCompleted(bool completed);
+  Future<Set<String>> loadSavedCategories();
+  Future<void> saveSavedCategories(Set<String> categories);
+  Future<List<String>> loadRecentSearches();
+  Future<void> saveRecentSearches(List<String> queries);
 }
 
 /// SharedPreferences-backed implementation of [LocalStorageService].
@@ -97,5 +101,37 @@ class SharedPreferencesStorageService implements LocalStorageService {
   Future<void> saveOnboardingCompleted(bool completed) async {
     final prefs = await _instance();
     await prefs.setBool(AppConstants.onboardingCompletedStorageKey, completed);
+  }
+
+  @override
+  Future<Set<String>> loadSavedCategories() async {
+    final prefs = await _instance();
+    final items = prefs.getStringList(AppConstants.savedCategoriesStorageKey);
+    return items == null ? <String>{'Area', 'Length'} : items.toSet();
+  }
+
+  @override
+  Future<void> saveSavedCategories(Set<String> categories) async {
+    final prefs = await _instance();
+    await prefs.setStringList(
+      AppConstants.savedCategoriesStorageKey,
+      categories.toList(growable: false),
+    );
+  }
+
+  @override
+  Future<List<String>> loadRecentSearches() async {
+    final prefs = await _instance();
+    return prefs.getStringList(AppConstants.recentSearchesStorageKey) ??
+        const [];
+  }
+
+  @override
+  Future<void> saveRecentSearches(List<String> queries) async {
+    final prefs = await _instance();
+    await prefs.setStringList(
+      AppConstants.recentSearchesStorageKey,
+      queries.take(8).toList(growable: false),
+    );
   }
 }

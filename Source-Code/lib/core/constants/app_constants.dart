@@ -10,4 +10,6 @@ abstract final class AppConstants {
   static const String unitSystemStorageKey = 'measora_unit_system_v1';
   static const String onboardingCompletedStorageKey =
       'measora_onboarding_completed_v1';
+  static const String savedCategoriesStorageKey = 'measora_saved_categories_v1';
+  static const String recentSearchesStorageKey = 'measora_recent_searches_v1';
 }

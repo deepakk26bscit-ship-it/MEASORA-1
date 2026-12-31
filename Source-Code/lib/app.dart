@@ -6,6 +6,7 @@ import 'routes/app_routes.dart';
 import 'screens/compare_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
+import 'screens/global_search_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/measure_screen.dart';
@@ -85,6 +86,17 @@ class _MeasoraAppState extends State<MeasoraApp> {
     );
   }
 
+  void _openGlobalSearch() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => GlobalSearchScreen(
+          controller: _controller,
+          onLogMeasurement: _openMeasure,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -95,6 +107,7 @@ class _MeasoraAppState extends State<MeasoraApp> {
             controller: _controller,
             onStartMeasure: _openMeasure,
             onOpenSaved: () => _goToTab(AppTab.saved),
+            onOpenSearch: _openGlobalSearch,
             onOpenSettings: _openSettings,
           ),
           ExploreScreen(

@@ -18,6 +18,8 @@ class _InMemoryStorageService implements LocalStorageService {
   String? _themeMode;
   UnitSystem _unitSystem = UnitSystem.metric;
   bool _onboardingCompleted;
+  Set<String> _savedCategories = {'Area', 'Length'};
+  List<String> _recentSearches = [];
 
   @override
   Future<AppResult<List<MeasurementRecord>>> loadRecords() async =>
@@ -47,6 +49,22 @@ class _InMemoryStorageService implements LocalStorageService {
   @override
   Future<void> saveOnboardingCompleted(bool completed) async =>
       _onboardingCompleted = completed;
+
+  @override
+  Future<Set<String>> loadSavedCategories() async =>
+      Set.of(_savedCategories);
+
+  @override
+  Future<void> saveSavedCategories(Set<String> categories) async =>
+      _savedCategories = Set.of(categories);
+
+  @override
+  Future<List<String>> loadRecentSearches() async =>
+      List.of(_recentSearches);
+
+  @override
+  Future<void> saveRecentSearches(List<String> queries) async =>
+      _recentSearches = List.of(queries);
 }
 
 void main() {
@@ -69,6 +87,13 @@ void main() {
     expect(find.text('FEATURED MEASUREMENT'), findsOneWidget);
     expect(find.text('Daily discoveries'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Global Search'));
+    await tester.pumpAndSettle();
+    expect(find.text('SAVED CATEGORIES'), findsOneWidget);
+    expect(find.text('SUGGESTIONS'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Compare'), findsOneWidget);
     expect(find.text('Learn'), findsOneWidget);
