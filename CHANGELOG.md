@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9dddf47] - 2026-12-31 12:33:21 IST
+
+- **Progression**: `1ede9ac` --> `7236ded` --> `9dddf47`
+- **Old Commit Hash**: `1ede9ac` (changelog commit: `7236ded`)
+- **New Commit Hash**: `9dddf47`
+- **Timestamp (IST)**: `2026-12-31 12:33:21 IST`
+- **Commit Message**: `feat(lab): add interactive historical measuring tool simulations`
+
+### Progression Summary
+Created three interactive CustomPainter simulations in instrument_simulations.dart: GhatikaYantraSimulation (sinking copper bowl water clock with play/pause/reset/scrub), AngulaCaliperSimulation (1-24 Angula proportional caliper), and TolaBalanceSimulation (live brass Tula balance scale comparing Tolas vs grams).
+Added InstrumentLabScreen hosting all three simulations with a luxury purple-indigo-gold header banner.
+Linked InstrumentLabScreen from LearnScreen via a prominent Historical Instrument Lab card and AppBar science icon.
+Expanded widget_test.dart to test navigating into InstrumentLabScreen and verifying Ghatika-Yantra renders.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 9dddf47 delivers interactive simulations of historical measuring tools and instruments.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [1ede9ac] - 2026-12-31 12:29:02 IST
 
 - **Progression**: `3267f4c` --> `d56cd92` --> `1ede9ac`
