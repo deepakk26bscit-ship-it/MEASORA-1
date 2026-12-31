@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e35d156] - 2026-12-31 12:23:14 IST
+
+- **Progression**: `69f68d2` --> `39a00af` --> `e35d156`
+- **Old Commit Hash**: `69f68d2` (changelog commit: `39a00af`)
+- **New Commit Hash**: `e35d156`
+- **Timestamp (IST)**: `2026-12-31 12:23:14 IST`
+- **Commit Message**: `feat(learn): add animated infographics, diagrams and visual learning materials`
+
+### Progression Summary
+Created three animated CustomPainter infographics in visual_diagrams.dart: BodyScaleDiagram (Angula -> Yojana ladder), LandAreaDiagram (Cent, Guntha, Ground, Bigha comparison), and DayWheelDiagram (24-hour 8-Prahara/60-Ghati solar wheel).
+Upgraded LearnScreen into a Visual Learning Hub featuring a luxury purple-indigo-gold intro card, all three animated diagrams, and quick reference measurement guides.
+Expanded widget_test.dart to assert the Visual Learning Hub and diagram sections render properly.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit e35d156 delivers attractive infographics, animated diagrams, and visual learning materials on the Learn tab.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [69f68d2] - 2026-12-31 12:19:19 IST
 
 - **Progression**: `001ecc1` --> `552f7f1` --> `69f68d2`
