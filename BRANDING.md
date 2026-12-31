@@ -3,7 +3,7 @@
 ## Logo Concept
 The **MEASORA** monogram is an abstract geometric **M** constructed from precision caliper/ruler strokes:
 - **Outer uprights & apex**: Represent structural accuracy and balanced measurement.
-- **Central mint-aqua tick & calibration bar**: Signifies fine-grained ruler markings and alignment.
+- **Central gold tick & calibration bar**: Signifies fine-grained ruler markings and alignment.
 - **Apex precision dot**: Marks the focal measurement point.
 
 Available in two synchronized formats:
@@ -12,26 +12,30 @@ Available in two synchronized formats:
 
 ---
 
-## Color Palette
+## Color Palette — Purple, Indigo, Cream & Gold
 
 | Role | Token | Hex |
 |---|---|---|
-| Primary Brand Teal | `BrandIdentity.primaryTeal` | `#0F766E` |
-| Deep Slate Teal | `BrandIdentity.deepSlateTeal` | `#0B3B3A` |
-| Midnight Teal | `BrandIdentity.midnightTeal` | `#062323` |
-| Mint-Aqua Accent | `BrandIdentity.mintAccent` | `#99F6E4` |
-| Crisp White | `BrandIdentity.crispWhite` | `#FFFFFF` |
-| Light Canvas | `BrandIdentity.lightCanvas` | `#F4F8F7` |
-| Dark Canvas | `BrandIdentity.darkCanvas` | `#0D1414` |
+| Royal Purple | `BrandIdentity.royalPurple` | `#5B21B6` |
+| Deep Indigo | `BrandIdentity.deepIndigo` | `#1E1B4B` |
+| Rich Indigo | `BrandIdentity.richIndigo` | `#312E81` |
+| Midnight Indigo | `BrandIdentity.midnightIndigo` | `#0F0D24` |
+| Burnished Gold | `BrandIdentity.burnishedGold` | `#D4AF37` |
+| Champagne Gold | `BrandIdentity.champagneGold` | `#E8CC70` |
+| Warm Cream Canvas | `BrandIdentity.warmCream` | `#FAF6F0` |
+| Soft Cream Surface | `BrandIdentity.softCream` | `#F3ECE1` |
+| Cream Card | `BrandIdentity.creamCard` | `#FFFDF9` |
 
 Defined in [brand_identity.dart](Source-Code/lib/theme/brand_identity.dart) and applied via [app_theme.dart](Source-Code/lib/theme/app_theme.dart).
 
 ---
 
-## Typography & Voice
+## Typography & UI Style
 - **Wordmark**: `MEASORA` (ExtraBold `w800`, wide tracking `3.2`)
 - **Tagline**: *"Measure with precision. Plan with clarity."*
-- **Splash Screen**: [splash_screen.dart](Source-Code/lib/screens/splash_screen.dart) — animated logo reveal over the brand diagonal gradient with smooth fade into the main navigation shell.
+- **Modern Hierarchy**: Tight negative display tracking (`-0.6` to `-0.4`), bold headers (`w800`), generous line height (`1.45` body), and spaced uppercase micro-labels (`1.1`–`1.5` tracking).
+- **Surfaces**: Warm cream cards with subtle burnished-gold hairlines in light mode; midnight-indigo surfaces with champagne-gold accents in dark mode.
+- **Splash Screen**: [splash_screen.dart](Source-Code/lib/screens/splash_screen.dart) — animated logo reveal over the purple-to-indigo diagonal gradient with champagne-gold accents.
 
 ---
 
@@ -43,5 +47,3 @@ cd Source-Code
 flutter pub get
 dart run flutter_launcher_icons
 ```
-
-This generates all Android `mipmap-*` adaptive/legacy launcher icons directly from `assets/icon.png`.

@@ -26,11 +26,11 @@ class MeasoraLogo extends StatelessWidget {
       size: Size.square(showBadge ? size * 0.62 : size),
       painter: _MeasoraMarkPainter(
         strokeColor: showBadge || onDark
-            ? BrandIdentity.crispWhite
-            : BrandIdentity.primaryTeal,
+            ? BrandIdentity.warmCream
+            : BrandIdentity.deepIndigo,
         accentColor: showBadge || onDark
-            ? BrandIdentity.mintAccent
-            : BrandIdentity.deepSlateTeal,
+            ? BrandIdentity.champagneGold
+            : BrandIdentity.burnishedGold,
       ),
     );
 
@@ -40,11 +40,15 @@ class MeasoraLogo extends StatelessWidget {
             height: size,
             decoration: BoxDecoration(
               gradient: BrandIdentity.heroGradient,
-              borderRadius: BorderRadius.circular(size * 0.24),
+              borderRadius: BorderRadius.circular(size * 0.26),
+              border: Border.all(
+                color: BrandIdentity.burnishedGold.withValues(alpha: 0.55),
+                width: 1.2,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: BrandIdentity.primaryTeal.withValues(alpha: 0.25),
-                  blurRadius: size * 0.22,
+                  color: BrandIdentity.royalPurple.withValues(alpha: 0.28),
+                  blurRadius: size * 0.24,
                   offset: Offset(0, size * 0.08),
                 ),
               ],
@@ -59,7 +63,7 @@ class MeasoraLogo extends StatelessWidget {
     }
 
     final textColor = onDark
-        ? BrandIdentity.crispWhite
+        ? BrandIdentity.warmCream
         : Theme.of(context).colorScheme.onSurface;
 
     return Column(

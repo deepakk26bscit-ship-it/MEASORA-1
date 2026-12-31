@@ -1,34 +1,44 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Core visual identity tokens for the MEASORA brand.
+/// Luxury visual identity tokens for MEASORA.
 ///
-/// The palette balances precision engineering with calm clarity:
-/// deep teal anchors trust and accuracy, while mint-aqua highlights active
-/// measurements and precision markers.
+/// Palette: Royal Purple, Deep Indigo, Warm Cream, and Burnished Gold.
 abstract final class BrandIdentity {
   static const String wordmark = 'MEASORA';
   static const String tagline = 'Measure with precision. Plan with clarity.';
 
-  // Primary Brand Colors
-  static const Color primaryTeal = Color(0xFF0F766E);
-  static const Color deepSlateTeal = Color(0xFF0B3B3A);
-  static const Color midnightTeal = Color(0xFF062323);
-  static const Color mintAccent = Color(0xFF99F6E4);
+  // Primary Brand Colors — Purple & Indigo
+  static const Color royalPurple = Color(0xFF5B21B6);
+  static const Color vividPurple = Color(0xFF7C3AED);
+  static const Color deepIndigo = Color(0xFF1E1B4B);
+  static const Color richIndigo = Color(0xFF312E81);
+  static const Color midnightIndigo = Color(0xFF0F0D24);
+
+  // Luxury Accents — Gold & Cream
+  static const Color burnishedGold = Color(0xFFD4AF37);
+  static const Color champagneGold = Color(0xFFE8CC70);
+  static const Color mutedGold = Color(0xFFA68627);
+  static const Color warmCream = Color(0xFFFAF6F0);
+  static const Color softCream = Color(0xFFF3ECE1);
+  static const Color creamCard = Color(0xFFFFFDF9);
+  static const Color darkSurface = Color(0xFF191638);
   static const Color crispWhite = Color(0xFFFFFFFF);
 
-  // Surface Neutrals
-  static const Color lightCanvas = Color(0xFFF4F8F7);
-  static const Color darkCanvas = Color(0xFF0D1414);
-
-  // Brand Gradient (used by Splash, Hero Banner, and Icon background)
+  // Gradients
   static const LinearGradient brandGradient = LinearGradient(
-    colors: [primaryTeal, deepSlateTeal, midnightTeal],
+    colors: [royalPurple, deepIndigo, midnightIndigo],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient heroGradient = LinearGradient(
-    colors: [primaryTeal, deepSlateTeal],
+    colors: [royalPurple, richIndigo, deepIndigo],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient goldGradient = LinearGradient(
+    colors: [champagneGold, burnishedGold],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

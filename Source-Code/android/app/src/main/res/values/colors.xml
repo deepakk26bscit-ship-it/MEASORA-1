@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="measora_primary">#0F766E</color>
-    <color name="measora_deep">#0B3B3A</color>
-    <color name="measora_midnight">#062323</color>
-    <color name="measora_mint">#99F6E4</color>
+    <color name="measora_primary">#5B21B6</color>
+    <color name="measora_deep">#1E1B4B</color>
+    <color name="measora_midnight">#0F0D24</color>
+    <color name="measora_mint">#E8CC70</color>
+    <color name="measora_gold">#D4AF37</color>
+    <color name="measora_cream">#FAF6F0</color>
 </resources>

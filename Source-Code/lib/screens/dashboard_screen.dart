@@ -56,40 +56,48 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Container(
-            padding: const EdgeInsets.all(22),
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [colors.primary, colors.tertiary],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+              gradient: BrandIdentity.heroGradient,
+              borderRadius: BorderRadius.circular(26),
+              border: Border.all(
+                color: BrandIdentity.burnishedGold.withValues(alpha: 0.45),
+                width: 1.1,
               ),
-              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: BrandIdentity.deepIndigo.withValues(alpha: 0.22),
+                  blurRadius: 20,
+                  offset: const Offset(0, 10),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'READY TO MEASURE?',
+                  'PRECISION WORKSPACE',
                   style: textTheme.labelMedium?.copyWith(
-                    color: Colors.white70,
+                    color: BrandIdentity.champagneGold,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 0.8,
+                    letterSpacing: 1.5,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 Text(
                   'Capture and organize measurements offline',
                   style: textTheme.titleLarge?.copyWith(
-                    color: Colors.white,
+                    color: BrandIdentity.warmCream,
                     fontWeight: FontWeight.w800,
+                    height: 1.28,
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 20),
                 FilledButton.icon(
                   onPressed: onStartMeasure,
                   style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: colors.primary,
+                    backgroundColor: BrandIdentity.burnishedGold,
+                    foregroundColor: BrandIdentity.midnightIndigo,
                   ),
                   icon: const Icon(Icons.straighten),
                   label: const Text('New measurement'),

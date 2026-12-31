@@ -86,10 +86,11 @@ class _SplashScreenState extends State<SplashScreen>
                         BrandIdentity.tagline,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: BrandIdentity.mintAccent.withValues(alpha: 0.9),
+                          color: BrandIdentity.champagneGold
+                              .withValues(alpha: 0.92),
                           fontSize: 13.5,
                           fontWeight: FontWeight.w500,
-                          letterSpacing: 0.4,
+                          letterSpacing: 0.5,
                         ),
                       ),
                     ],
@@ -109,16 +110,19 @@ class _SplashScreenState extends State<SplashScreen>
                         height: 24,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.2,
-                          color: BrandIdentity.mintAccent.withValues(alpha: 0.85),
+                          color: BrandIdentity.burnishedGold
+                              .withValues(alpha: 0.9),
                         ),
                       ),
                       const SizedBox(height: 14),
                       Text(
                         'v${AppConstants.appVersion}',
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.55),
+                          color:
+                              BrandIdentity.warmCream.withValues(alpha: 0.6),
                           fontSize: 12,
-                          letterSpacing: 1.0,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.4,
                         ),
                       ),
                     ],

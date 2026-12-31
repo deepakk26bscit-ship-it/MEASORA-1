@@ -29,19 +29,28 @@ class MetricTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: colors.primary, size: 22),
-              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: colors.secondary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: colors.secondary, size: 20),
+              ),
+              const SizedBox(height: 14),
               Text(
                 value,
                 style: textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w800,
+                  letterSpacing: -0.3,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 3),
               Text(
                 label,
                 style: textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
+                  letterSpacing: 0.2,
                 ),
               ),
             ],
