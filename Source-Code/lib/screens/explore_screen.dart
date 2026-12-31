@@ -5,6 +5,7 @@ import '../providers/measora_controller.dart';
 import '../theme/brand_identity.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/section_card.dart';
+import 'unit_detail_screen.dart';
 
 /// Organized, searchable library of traditional Indian measurement systems.
 class ExploreScreen extends StatefulWidget {
@@ -55,128 +56,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
     };
   }
 
-  void _showUnitDetails(BuildContext context, IndianUnit unit) {
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      backgroundColor: Theme.of(context).cardTheme.color,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 4, 24, 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(11),
-                  decoration: BoxDecoration(
-                    gradient: BrandIdentity.heroGradient,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(
-                    _iconFor(unit.category),
-                    color: BrandIdentity.champagneGold,
-                    size: 22,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        unit.category.label.toUpperCase(),
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colors.secondary,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                      Text(
-                        unit.name,
-                        style: textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Text(
-              unit.localName,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 14),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: colors.secondary.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'MODERN EQUIVALENT',
-                    style: textTheme.labelMedium?.copyWith(
-                      fontSize: 10.5,
-                      letterSpacing: 1.1,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    unit.equivalent,
-                    style: textTheme.titleLarge?.copyWith(
-                      color: colors.primary,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Region: ${unit.region}',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              unit.details,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      Navigator.pop(ctx);
-                      widget.onStartMeasure();
-                    },
-                    icon: const Icon(Icons.straighten, size: 18),
-                    label: const Text('Log measurement'),
-                  ),
-                ),
-              ],
-            ),
-          ],
+  void _openUnitDetail(BuildContext context, IndianUnit unit) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => UnitDetailScreen(
+          unit: unit,
+          onLogMeasurement: widget.onStartMeasure,
         ),
       ),
     );
@@ -210,7 +95,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Browse ${IndianUnitLibrary.units.length} traditional units organized by discipline.',
+            'Tap any of the ${IndianUnitLibrary.units.length} traditional units for origins, uses, history, and examples.',
             style: textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
             ),
@@ -280,7 +165,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               (unit) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: SectionCard(
-                  onTap: () => _showUnitDetails(context, unit),
+                  onTap: () => _openUnitDetail(context, unit),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -341,12 +226,23 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            Text(
-                              unit.equivalent,
-                              style: textTheme.titleSmall?.copyWith(
-                                color: colors.primary,
-                                fontWeight: FontWeight.w800,
-                              ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    unit.equivalent,
+                                    style: textTheme.titleSmall?.copyWith(
+                                      color: colors.primary,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.chevron_right_rounded,
+                                  size: 20,
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              ],
                             ),
                             const SizedBox(height: 2),
                             Text(

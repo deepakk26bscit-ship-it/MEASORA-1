@@ -77,6 +77,16 @@ void main() {
     expect(find.text('Indian Measurement Library'), findsOneWidget);
     expect(find.text('Angula'), findsOneWidget);
 
+    await tester.tap(find.text('Angula'));
+    await tester.pumpAndSettle();
+    expect(find.text('Origin & Etymology'), findsOneWidget);
+    expect(find.text('Traditional & Modern Uses'), findsOneWidget);
+    expect(find.text('History & Context'), findsOneWidget);
+    expect(find.text('Examples & Conversions'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Compare'));
     await tester.pumpAndSettle();
     expect(find.text('COMPARISON SUMMARY'), findsOneWidget);
