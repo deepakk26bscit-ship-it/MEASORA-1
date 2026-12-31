@@ -122,6 +122,18 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Knowledge Quiz'));
+    await tester.pumpAndSettle();
+    expect(find.text('INTERACTIVE QUIZ'), findsOneWidget);
+    await tester.tap(find.text('Beginner'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 4'), findsOneWidget);
+    await tester.tap(find.text('Angula'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();
     expect(find.text('No saved measurements'), findsOneWidget);

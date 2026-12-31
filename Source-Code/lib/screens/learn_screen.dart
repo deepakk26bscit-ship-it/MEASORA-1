@@ -4,6 +4,7 @@ import '../theme/brand_identity.dart';
 import '../widgets/section_card.dart';
 import '../widgets/visual_diagrams.dart';
 import 'instrument_lab_screen.dart';
+import 'quiz_screen.dart';
 
 /// Interactive visual learning hub with animated infographics, diagrams,
 /// and practical measurement guides.
@@ -45,6 +46,14 @@ class LearnScreen extends StatelessWidget {
     );
   }
 
+  void _openQuiz(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const QuizScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -54,6 +63,11 @@ class LearnScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Learn'),
         actions: [
+          IconButton(
+            tooltip: 'Knowledge Quiz',
+            onPressed: () => _openQuiz(context),
+            icon: const Icon(Icons.quiz_outlined),
+          ),
           IconButton(
             tooltip: 'Instrument Lab',
             onPressed: () => _openInstrumentLab(context),
@@ -135,6 +149,50 @@ class LearnScreen extends StatelessWidget {
                       ),
                       Text(
                         'Try water clock, caliper & Tulā balance simulations',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // Knowledge Quiz entry card
+          SectionCard(
+            onTap: () => _openQuiz(context),
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: BrandIdentity.heroGradient,
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: const Icon(
+                    Icons.quiz_outlined,
+                    color: BrandIdentity.champagneGold,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Knowledge Quiz',
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        '3 levels with scores & instant feedback',
                         style: textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
                         ),
