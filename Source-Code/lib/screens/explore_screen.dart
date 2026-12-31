@@ -5,6 +5,7 @@ import '../providers/measora_controller.dart';
 import '../theme/brand_identity.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/section_card.dart';
+import 'regional_explorer_screen.dart';
 import 'unit_detail_screen.dart';
 
 /// Organized, searchable library of traditional Indian measurement systems.
@@ -67,6 +68,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  void _openRegionalExplorer(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RegionalExplorerScreen(
+          onLogMeasurement: widget.onStartMeasure,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -78,6 +89,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
         title: const Text('Explore'),
         actions: [
           IconButton(
+            tooltip: 'Regional Explorer',
+            onPressed: () => _openRegionalExplorer(context),
+            icon: const Icon(Icons.map_outlined),
+          ),
+          IconButton(
             tooltip: 'New measurement',
             onPressed: widget.onStartMeasure,
             icon: const Icon(Icons.add_circle_outline_rounded),
@@ -87,6 +103,49 @@ class _ExploreScreenState extends State<ExploreScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
         children: [
+          // Regional Explorer quick banner
+          SectionCard(
+            onTap: () => _openRegionalExplorer(context),
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: BrandIdentity.goldGradient,
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: const Icon(
+                    Icons.temple_hindu_outlined,
+                    color: BrandIdentity.midnightIndigo,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Regional Explorer',
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        'Tamil Nadu & pan-India heritage units',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(
             'Indian Measurement Library',
             style: textTheme.titleMedium?.copyWith(
