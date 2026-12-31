@@ -5,6 +5,7 @@ import 'package:measora/core/result/app_result.dart';
 import 'package:measora/models/conversion_rates.dart';
 import 'package:measora/models/indian_unit_system.dart';
 import 'package:measora/models/measurement_record.dart';
+import 'package:measora/models/saved_collection.dart';
 import 'package:measora/providers/measora_controller.dart';
 import 'package:measora/services/local_storage_service.dart';
 import 'package:measora/utils/formatters.dart';
@@ -20,6 +21,16 @@ class _InMemoryStorageService implements LocalStorageService {
   bool _onboardingCompleted;
   Set<String> _savedCategories = {'Area', 'Length'};
   List<String> _recentSearches = [];
+  Set<String> _bookmarks = {'Angula', 'Ground'};
+  List<SavedCollection> _collections = [
+    SavedCollection(
+      id: 'default_tn',
+      name: 'Tamil Nadu Heritage',
+      description: 'Essential land & vessel units from South India.',
+      itemIds: const ['Ground', 'Cent'],
+      createdAt: DateTime(2026, 12, 31),
+    ),
+  ];
 
   @override
   Future<AppResult<List<MeasurementRecord>>> loadRecords() async =>
@@ -65,6 +76,21 @@ class _InMemoryStorageService implements LocalStorageService {
   @override
   Future<void> saveRecentSearches(List<String> queries) async =>
       _recentSearches = List.of(queries);
+
+  @override
+  Future<Set<String>> loadBookmarks() async => Set.of(_bookmarks);
+
+  @override
+  Future<void> saveBookmarks(Set<String> ids) async =>
+      _bookmarks = Set.of(ids);
+
+  @override
+  Future<List<SavedCollection>> loadCollections() async =>
+      List.of(_collections);
+
+  @override
+  Future<void> saveCollections(List<SavedCollection> collections) async =>
+      _collections = List.of(collections);
 }
 
 void main() {
@@ -173,6 +199,16 @@ void main() {
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();
     expect(find.text('No saved measurements'), findsOneWidget);
+    expect(find.text('Bookmarks'), findsOneWidget);
+    expect(find.text('Collections'), findsOneWidget);
+
+    await tester.tap(find.text('Bookmarks'));
+    await tester.pumpAndSettle();
+    expect(find.text('Angula'), findsOneWidget);
+
+    await tester.tap(find.text('Collections'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tamil Nadu Heritage'), findsOneWidget);
   });
 
   testWidgets('Onboarding displays animated slides and transitions to shell',
@@ -237,6 +273,12 @@ void main() {
 
     await controller.completeOnboarding();
     expect(controller.hasCompletedOnboarding, isTrue);
+
+    await controller.toggleBookmark('Kalam');
+    expect(controller.isBookmarked('Kalam'), isTrue);
+
+    await controller.createCollection('My Study List', 'Saved for review');
+    expect(controller.collections.any((c) => c.name == 'My Study List'), isTrue);
 
     await controller.deleteRecord('1');
     expect(controller.records, isEmpty);

@@ -62,6 +62,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       MaterialPageRoute<void>(
         builder: (_) => UnitDetailScreen(
           unit: unit,
+          controller: widget.controller,
           onLogMeasurement: widget.onStartMeasure,
         ),
       ),

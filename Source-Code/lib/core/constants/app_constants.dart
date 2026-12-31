@@ -12,4 +12,6 @@ abstract final class AppConstants {
       'measora_onboarding_completed_v1';
   static const String savedCategoriesStorageKey = 'measora_saved_categories_v1';
   static const String recentSearchesStorageKey = 'measora_recent_searches_v1';
+  static const String bookmarksStorageKey = 'measora_bookmarks_v1';
+  static const String collectionsStorageKey = 'measora_collections_v1';
 }

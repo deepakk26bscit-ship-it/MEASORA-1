@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/constants/app_constants.dart';
 import '../core/result/app_result.dart';
 import '../models/measurement_record.dart';
+import '../models/saved_collection.dart';
 
 /// Abstraction for persisting MEASORA data offline-first.
 abstract interface class LocalStorageService {
@@ -20,6 +21,10 @@ abstract interface class LocalStorageService {
   Future<void> saveSavedCategories(Set<String> categories);
   Future<List<String>> loadRecentSearches();
   Future<void> saveRecentSearches(List<String> queries);
+  Future<Set<String>> loadBookmarks();
+  Future<void> saveBookmarks(Set<String> ids);
+  Future<List<SavedCollection>> loadCollections();
+  Future<void> saveCollections(List<SavedCollection> collections);
 }
 
 /// SharedPreferences-backed implementation of [LocalStorageService].
@@ -133,5 +138,61 @@ class SharedPreferencesStorageService implements LocalStorageService {
       AppConstants.recentSearchesStorageKey,
       queries.take(8).toList(growable: false),
     );
+  }
+
+  @override
+  Future<Set<String>> loadBookmarks() async {
+    final prefs = await _instance();
+    final items = prefs.getStringList(AppConstants.bookmarksStorageKey);
+    return items == null ? <String>{'Angula', 'Ground'} : items.toSet();
+  }
+
+  @override
+  Future<void> saveBookmarks(Set<String> ids) async {
+    final prefs = await _instance();
+    await prefs.setStringList(
+      AppConstants.bookmarksStorageKey,
+      ids.toList(growable: false),
+    );
+  }
+
+  @override
+  Future<List<SavedCollection>> loadCollections() async {
+    final prefs = await _instance();
+    final raw = prefs.getString(AppConstants.collectionsStorageKey);
+    if (raw == null || raw.isEmpty) {
+      return [
+        SavedCollection(
+          id: 'default_tn',
+          name: 'Tamil Nadu Heritage',
+          description: 'Essential land & vessel units from South India.',
+          itemIds: const ['Ground', 'Cent', 'Padi / Nali', 'Kalam'],
+          createdAt: DateTime(2026, 12, 31),
+        ),
+        SavedCollection(
+          id: 'default_favorites',
+          name: 'Favorites',
+          description: 'Your hand-picked classic discoveries.',
+          itemIds: const ['Angula', 'Ghati'],
+          createdAt: DateTime(2026, 12, 31),
+        ),
+      ];
+    }
+    try {
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return decoded
+          .whereType<Map<String, dynamic>>()
+          .map(SavedCollection.fromJson)
+          .toList(growable: false);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  @override
+  Future<void> saveCollections(List<SavedCollection> collections) async {
+    final prefs = await _instance();
+    final payload = jsonEncode(collections.map((c) => c.toJson()).toList());
+    await prefs.setString(AppConstants.collectionsStorageKey, payload);
   }
 }

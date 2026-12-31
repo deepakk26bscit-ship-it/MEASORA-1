@@ -92,6 +92,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 MaterialPageRoute<void>(
                   builder: (_) => UnitDetailScreen(
                     unit: unit,
+                    controller: widget.controller,
                     onLogMeasurement: widget.onLogMeasurement,
                   ),
                 ),

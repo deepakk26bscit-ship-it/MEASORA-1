@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/result/app_result.dart';
 import '../models/measurement_record.dart';
+import '../models/saved_collection.dart';
 import '../services/local_storage_service.dart';
 
 /// Central application state controller using [ChangeNotifier].
@@ -21,6 +22,8 @@ class MeasoraController extends ChangeNotifier {
   bool _hasCompletedOnboarding = false;
   Set<String> _savedCategories = const {'Area', 'Length'};
   List<String> _recentSearches = const [];
+  Set<String> _bookmarks = const {'Angula', 'Ground'};
+  List<SavedCollection> _collections = const [];
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -30,6 +33,8 @@ class MeasoraController extends ChangeNotifier {
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   Set<String> get savedCategories => Set.unmodifiable(_savedCategories);
   List<String> get recentSearches => List.unmodifiable(_recentSearches);
+  Set<String> get bookmarks => Set.unmodifiable(_bookmarks);
+  List<SavedCollection> get collections => List.unmodifiable(_collections);
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
@@ -48,6 +53,8 @@ class MeasoraController extends ChangeNotifier {
     _hasCompletedOnboarding = await _storage.loadOnboardingCompleted();
     _savedCategories = await _storage.loadSavedCategories();
     _recentSearches = await _storage.loadRecentSearches();
+    _bookmarks = await _storage.loadBookmarks();
+    _collections = await _storage.loadCollections();
 
     final result = await _storage.loadRecords();
     switch (result) {
@@ -154,5 +161,60 @@ class MeasoraController extends ChangeNotifier {
     _recentSearches = const [];
     notifyListeners();
     await _storage.saveRecentSearches(const []);
+  }
+
+  bool isBookmarked(String id) => _bookmarks.contains(id);
+
+  Future<void> toggleBookmark(String id) async {
+    final updated = Set<String>.from(_bookmarks);
+    if (!updated.remove(id)) {
+      updated.add(id);
+    }
+    _bookmarks = updated;
+    notifyListeners();
+    await _storage.saveBookmarks(updated);
+  }
+
+  Future<void> createCollection(String name, String description) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    final collection = SavedCollection(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      name: trimmed,
+      description: description.trim(),
+      itemIds: const [],
+      createdAt: DateTime.now(),
+    );
+    final updated = [collection, ..._collections];
+    _collections = updated;
+    notifyListeners();
+    await _storage.saveCollections(updated);
+  }
+
+  Future<void> deleteCollection(String id) async {
+    final updated =
+        _collections.where((c) => c.id != id).toList(growable: false);
+    _collections = updated;
+    notifyListeners();
+    await _storage.saveCollections(updated);
+  }
+
+  Future<void> toggleItemInCollection(
+    String collectionId,
+    String itemId,
+  ) async {
+    final updated = _collections.map((collection) {
+      if (collection.id != collectionId) return collection;
+      final items = List<String>.from(collection.itemIds);
+      if (items.contains(itemId)) {
+        items.remove(itemId);
+      } else {
+        items.add(itemId);
+      }
+      return collection.copyWith(itemIds: items);
+    }).toList(growable: false);
+    _collections = updated;
+    notifyListeners();
+    await _storage.saveCollections(updated);
   }
 }

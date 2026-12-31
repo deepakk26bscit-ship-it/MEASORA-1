@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/indian_unit_system.dart';
+import '../providers/measora_controller.dart';
 import '../theme/brand_identity.dart';
 import '../widgets/section_card.dart';
 
@@ -10,10 +11,12 @@ class UnitDetailScreen extends StatelessWidget {
   const UnitDetailScreen({
     super.key,
     required this.unit,
+    this.controller,
     this.onLogMeasurement,
   });
 
   final IndianUnit unit;
+  final MeasoraController? controller;
   final VoidCallback? onLogMeasurement;
 
   IconData _iconFor(IndianUnitCategory category) {
@@ -26,13 +29,105 @@ class UnitDetailScreen extends StatelessWidget {
     };
   }
 
+  void _showCollectionsSheet(BuildContext context, MeasoraController ctrl) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: Theme.of(context).cardTheme.color,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => ListenableBuilder(
+        listenable: ctrl,
+        builder: (context, _) {
+          final textTheme = Theme.of(context).textTheme;
+          final colors = Theme.of(context).colorScheme;
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Add "${unit.name}" to collection',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                if (ctrl.collections.isEmpty)
+                  Text(
+                    'No collections yet. Create one from the Saved tab.',
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  )
+                else
+                  ...ctrl.collections.map((collection) {
+                    final included = collection.itemIds.contains(unit.name);
+                    return CheckboxListTile(
+                      value: included,
+                      activeColor: BrandIdentity.burnishedGold,
+                      checkColor: BrandIdentity.midnightIndigo,
+                      title: Text(
+                        collection.name,
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text('${collection.itemIds.length} items'),
+                      onChanged: (_) =>
+                          ctrl.toggleItemInCollection(collection.id, unit.name),
+                    );
+                  }),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
+    final ctrl = controller;
 
     return Scaffold(
-      appBar: AppBar(title: Text(unit.name)),
+      appBar: AppBar(
+        title: Text(unit.name),
+        actions: ctrl == null
+            ? null
+            : [
+                ListenableBuilder(
+                  listenable: ctrl,
+                  builder: (context, _) {
+                    final saved = ctrl.isBookmarked(unit.name);
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: saved ? 'Remove bookmark' : 'Bookmark unit',
+                          onPressed: () => ctrl.toggleBookmark(unit.name),
+                          icon: Icon(
+                            saved
+                                ? Icons.bookmark_rounded
+                                : Icons.bookmark_border_rounded,
+                            color: saved ? BrandIdentity.burnishedGold : null,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Add to collection',
+                          onPressed: () => _showCollectionsSheet(context, ctrl),
+                          icon: const Icon(Icons.playlist_add_rounded),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
