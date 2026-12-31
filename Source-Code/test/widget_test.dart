@@ -7,7 +7,9 @@ import 'package:measora/models/indian_unit_system.dart';
 import 'package:measora/models/measurement_record.dart';
 import 'package:measora/models/saved_collection.dart';
 import 'package:measora/providers/measora_controller.dart';
+import 'package:measora/screens/offline_library_screen.dart';
 import 'package:measora/services/local_storage_service.dart';
+import 'package:measora/services/offline_pack_service.dart';
 import 'package:measora/utils/formatters.dart';
 import 'package:measora/widgets/measora_logo.dart';
 
@@ -317,5 +319,20 @@ void main() {
       ConversionCatalog.convert(value: 2.5, from: ghati, to: minutes),
       closeTo(60, 0.01),
     );
+  });
+
+  testWidgets('OfflineLibraryScreen displays bundled packs and cache info',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: OfflineLibraryScreen(service: null),
+      ),
+    );
+    expect(find.text('100% OFFLINE READY'), findsOneWidget);
+    expect(find.text('Indian Measurement Library'), findsOneWidget);
+    expect(find.text('Cultural Stories & Artwork'), findsOneWidget);
+    expect(find.text('Infographics & Diagrams'), findsOneWidget);
+    expect(find.text('Historical Instrument Models'), findsOneWidget);
+    expect(OfflinePackService.catalog.length, 4);
   });
 }

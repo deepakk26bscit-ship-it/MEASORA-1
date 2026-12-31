@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../models/measurement_record.dart';
 import '../providers/measora_controller.dart';
 import '../widgets/section_card.dart';
+import 'offline_library_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.controller});
@@ -80,6 +81,40 @@ class SettingsScreen extends StatelessWidget {
                     controller.setThemeMode(selected.first);
                   },
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          SectionCard(
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const OfflineLibraryScreen(),
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.offline_pin_outlined, color: colors.secondary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Offline library & illustrations',
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        'Manage cached packs & local vector artwork',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
               ],
             ),
           ),
