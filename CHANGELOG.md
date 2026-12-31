@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [654657d] - 2026-12-31 12:36:51 IST
+
+- **Progression**: `76a438b` --> `0882f0d` --> `654657d`
+- **Old Commit Hash**: `76a438b` (changelog commit: `0882f0d`)
+- **New Commit Hash**: `654657d`
+- **Timestamp (IST)**: `2026-12-31 12:36:51 IST`
+- **Commit Message**: `feat(stories): add illustrated cultural stories on traditional measurements`
+
+### Progression Summary
+Created CulturalStoryCatalog with four illustrated short stories: The Temple Granary of Thanjavur, Milestones of the Grand Trunk Road, The Seeds That Weighed Empires, and The Copper Bowl That Told Time.
+Built StoryIllustration with custom geometric CustomPainter vector artworks matched to MEASORA's purple, indigo, cream, and gold palette.
+Added CulturalStoriesScreen (gallery view) and StoryReaderScreen (full reading view with key takeaway callout), linked from LearnScreen via a featured card and AppBar book icon.
+Expanded widget_test.dart to open Cultural Stories and verify The Temple Granary of Thanjavur reader screen renders KEY TAKEAWAY.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 654657d delivers illustrated cultural stories explaining traditional Indian measurement practices.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [76a438b] - 2026-12-31 12:34:26 IST
 
 - **Progression**: `9dddf47` --> `1a2171e` --> `76a438b`
