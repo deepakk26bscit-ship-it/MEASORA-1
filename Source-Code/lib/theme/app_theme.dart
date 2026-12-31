@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'brand_identity.dart';
+
 /// Material 3 theme configuration for MEASORA (light and dark).
 abstract final class AppTheme {
-  static const Color seed = Color(0xFF0F766E);
-  static const Color _lightBackground = Color(0xFFF4F8F7);
-  static const Color _darkBackground = Color(0xFF0D1414);
+  static const Color seed = BrandIdentity.primaryTeal;
 
-  static ThemeData get light => _buildTheme(Brightness.light, _lightBackground);
+  static ThemeData get light =>
+      _buildTheme(Brightness.light, BrandIdentity.lightCanvas);
 
-  static ThemeData get dark => _buildTheme(Brightness.dark, _darkBackground);
+  static ThemeData get dark =>
+      _buildTheme(Brightness.dark, BrandIdentity.darkCanvas);
 
   static ThemeData _buildTheme(Brightness brightness, Color background) {
     final colorScheme = ColorScheme.fromSeed(

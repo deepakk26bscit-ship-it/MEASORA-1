@@ -6,6 +6,7 @@ import 'package:measora/models/measurement_record.dart';
 import 'package:measora/providers/measora_controller.dart';
 import 'package:measora/services/local_storage_service.dart';
 import 'package:measora/utils/formatters.dart';
+import 'package:measora/widgets/measora_logo.dart';
 
 class _InMemoryStorageService implements LocalStorageService {
   List<MeasurementRecord> _records = [];
@@ -38,14 +39,29 @@ class _InMemoryStorageService implements LocalStorageService {
 void main() {
   testWidgets('MEASORA app shell renders navigation tabs', (tester) async {
     final controller = MeasoraController(storage: _InMemoryStorageService());
-    await tester.pumpWidget(MeasoraApp(controller: controller));
+    await tester.pumpWidget(
+      MeasoraApp(controller: controller, showSplash: false),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('MEASORA'), findsOneWidget);
+    expect(find.byType(MeasoraLogo), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Measure'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Settings'), findsOneWidget);
+  });
+
+  testWidgets('Splash screen displays branding and transitions to shell',
+      (tester) async {
+    final controller = MeasoraController(storage: _InMemoryStorageService());
+    await tester.pumpWidget(MeasoraApp(controller: controller));
+
+    expect(find.text('MEASORA'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1700));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home'), findsOneWidget);
   });
 
   test('MeasoraController adds, deletes, and updates preferences', () async {

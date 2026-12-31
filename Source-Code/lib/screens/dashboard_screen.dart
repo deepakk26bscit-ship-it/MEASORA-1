@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
 import '../providers/measora_controller.dart';
+import '../theme/brand_identity.dart';
 import '../utils/formatters.dart';
+import '../widgets/measora_logo.dart';
 import '../widgets/metric_tile.dart';
 import '../widgets/section_card.dart';
 
@@ -28,19 +30,29 @@ class DashboardScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
         children: [
-          Text(
-            AppConstants.appName,
-            style: textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.4,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            AppConstants.appTagline,
-            style: textTheme.titleSmall?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
+          Row(
+            children: [
+              const MeasoraLogo(size: 46),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppConstants.appName,
+                    style: textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.4,
+                    ),
+                  ),
+                  Text(
+                    BrandIdentity.tagline,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
           const SizedBox(height: 20),
           Container(
