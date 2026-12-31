@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0b0bdc7] - 2026-12-31 11:08:02 IST
+
+- **Progression**: `dfacfa7` --> `0b0bdc7`
+- **Old Commit Hash**: `dfacfa7`
+- **New Commit Hash**: `0b0bdc7`
+- **Timestamp (IST)**: `2026-12-31 11:08:02 IST`
+- **Commit Message**: `feat(setup): scaffold MEASORA clean architecture Flutter app`
+
+### Progression Summary
+Rebranded the Flutter template to MEASORA (com.measora.app) and updated pubspec.yaml, AndroidManifest.xml, build.gradle.kts, MainActivity.kt, and README.md.
+Added clean architecture layers under Source-Code/lib/ including constants, typed AppResult, MeasurementRecord model, SharedPreferences storage service, and MeasoraController state management.
+Built reusable Material 3 widgets (SectionCard, MetricTile, EmptyStateView) and four core screens (Dashboard, Measure, History, Settings) with light/dark theme and unit system controls.
+Removed obsolete template stubs and added unit and widget tests using an in-memory storage fake.
+
+### Keylogger Report
+The newest log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log (158 bytes) captures the prompt instructing to commit and push this first prompt to GitHub, plus a drafted next prompt for logo and branding.
+The earlier log 2026-12-31__10-45-26.log (1.0 KB) records creating the MEASORA-1 repository in Chrome and typing the project setup prompt in VS Code.
+Both logs align directly with this initial MEASORA clean architecture setup commit.
+Note that Flutter/Dart SDK was not found in PATH, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
