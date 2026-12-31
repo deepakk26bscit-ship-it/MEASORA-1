@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4dc0748] - 2026-12-31 12:45:46 IST
+
+- **Progression**: `111c2ad` --> `4c42fb8` --> `4dc0748`
+- **Old Commit Hash**: `111c2ad` (changelog commit: `4c42fb8`)
+- **New Commit Hash**: `4dc0748`
+- **Timestamp (IST)**: `2026-12-31 12:45:46 IST`
+- **Commit Message**: `feat(profile): add profile card, customizable preferences and accent themes`
+
+### Progression Summary
+Added offline persistence for displayName, learnerRole, and accentThemeId across app_constants.dart, local_storage_service.dart, and measora_controller.dart.
+Added AppAccentPalette (Royal & Gold, Emerald, Sapphire) to AppTheme with lightFor/darkFor builders wired live inside MeasoraApp.
+Upgraded SettingsScreen to Profile & Settings featuring a monogram profile hero card with editable display name/bio, live counts (Bookmarks, Collections, Records), Accent Theme swatch chips, Appearance mode, Unit System, reminders, offline library, and Replay onboarding.
+Expanded widget_test.dart to test Profile & Settings UI, setDisplayName, and setAccentTheme.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 4dc0748 delivers customizable profile, preferences, and selectable accent themes.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [111c2ad] - 2026-12-31 12:44:12 IST
 
 - **Progression**: `8a39805` --> `d941f2f` --> `111c2ad`
