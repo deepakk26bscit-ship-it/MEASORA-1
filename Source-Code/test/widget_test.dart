@@ -1,13 +1,84 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:measora/app.dart';
+import 'package:measora/core/result/app_result.dart';
+import 'package:measora/models/measurement_record.dart';
+import 'package:measora/providers/measora_controller.dart';
+import 'package:measora/services/local_storage_service.dart';
+import 'package:measora/utils/formatters.dart';
 
-import 'package:rainwater_calculator/app.dart';
+class _InMemoryStorageService implements LocalStorageService {
+  List<MeasurementRecord> _records = [];
+  String? _themeMode;
+  UnitSystem _unitSystem = UnitSystem.metric;
+
+  @override
+  Future<AppResult<List<MeasurementRecord>>> loadRecords() async =>
+      AppSuccess(List.unmodifiable(_records));
+
+  @override
+  Future<AppResult<void>> saveRecords(List<MeasurementRecord> records) async {
+    _records = List.of(records);
+    return const AppSuccess(null);
+  }
+
+  @override
+  Future<String?> loadThemeMode() async => _themeMode;
+
+  @override
+  Future<void> saveThemeMode(String mode) async => _themeMode = mode;
+
+  @override
+  Future<UnitSystem> loadUnitSystem() async => _unitSystem;
+
+  @override
+  Future<void> saveUnitSystem(UnitSystem system) async => _unitSystem = system;
+}
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
+  testWidgets('MEASORA app shell renders navigation tabs', (tester) async {
+    final controller = MeasoraController(storage: _InMemoryStorageService());
+    await tester.pumpWidget(MeasoraApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    expect(find.text('MEASORA'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Measure'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+  });
+
+  test('MeasoraController adds, deletes, and updates preferences', () async {
+    final controller = MeasoraController(storage: _InMemoryStorageService());
+    await controller.initialize();
+
+    final record = MeasurementRecord(
+      id: '1',
+      title: 'Room width',
+      category: 'Length',
+      primaryValue: 4.5,
+      primaryUnit: 'm',
+      createdAt: DateTime(2026, 12, 31),
+    );
+
+    await controller.addRecord(record);
+    expect(controller.records.length, 1);
+
+    await controller.setUnitSystem(UnitSystem.imperial);
+    expect(controller.unitSystem, UnitSystem.imperial);
+
+    await controller.setThemeMode(ThemeMode.dark);
+    expect(controller.themeMode, ThemeMode.dark);
+
+    await controller.deleteRecord('1');
+    expect(controller.records, isEmpty);
+  });
+
+  test('Formatters validates positive numbers and formats cleanly', () {
+    expect(Formatters.number(12.0), '12');
+    expect(Formatters.number(12.345), '12.35');
+    expect(Formatters.positiveNumberValidator(''), isNotNull);
+    expect(Formatters.positiveNumberValidator('-3'), isNotNull);
+    expect(Formatters.positiveNumberValidator('5.5'), isNull);
   });
 }

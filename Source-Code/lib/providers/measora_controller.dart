@@ -1,0 +1,106 @@
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/result/app_result.dart';
+import '../models/measurement_record.dart';
+import '../services/local_storage_service.dart';
+
+/// Central application state controller using [ChangeNotifier].
+///
+/// Manages saved measurement records, unit system preference, and theme mode
+/// with offline-first persistence via [LocalStorageService].
+class MeasoraController extends ChangeNotifier {
+  MeasoraController({LocalStorageService? storage})
+      : _storage = storage ?? SharedPreferencesStorageService();
+
+  final LocalStorageService _storage;
+
+  List<MeasurementRecord> _records = const [];
+  UnitSystem _unitSystem = UnitSystem.metric;
+  ThemeMode _themeMode = ThemeMode.system;
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  List<MeasurementRecord> get records => List.unmodifiable(_records);
+  UnitSystem get unitSystem => _unitSystem;
+  ThemeMode get themeMode => _themeMode;
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
+
+  Future<void> initialize() async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    final savedTheme = await _storage.loadThemeMode();
+    _themeMode = switch (savedTheme) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+    _unitSystem = await _storage.loadUnitSystem();
+
+    final result = await _storage.loadRecords();
+    switch (result) {
+      case AppSuccess(:final data):
+        _records = data;
+      case AppFailure(:final message):
+        _errorMessage = message;
+    }
+
+    _isLoading = false;
+    notifyListeners();
+  }
+
+  Future<void> addRecord(MeasurementRecord record) async {
+    final updated = [record, ..._records];
+    final result = await _storage.saveRecords(updated);
+    if (result case AppFailure(:final message)) {
+      _errorMessage = message;
+      notifyListeners();
+      return;
+    }
+    _records = updated;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
+  Future<void> deleteRecord(String id) async {
+    final updated = _records.where((r) => r.id != id).toList(growable: false);
+    final result = await _storage.saveRecords(updated);
+    if (result case AppFailure(:final message)) {
+      _errorMessage = message;
+      notifyListeners();
+      return;
+    }
+    _records = updated;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
+  Future<void> clearRecords() async {
+    final result = await _storage.saveRecords(const []);
+    if (result case AppFailure(:final message)) {
+      _errorMessage = message;
+      notifyListeners();
+      return;
+    }
+    _records = const [];
+    _errorMessage = null;
+    notifyListeners();
+  }
+
+  Future<void> setUnitSystem(UnitSystem system) async {
+    if (_unitSystem == system) return;
+    _unitSystem = system;
+    notifyListeners();
+    await _storage.saveUnitSystem(system);
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    if (_themeMode == mode) return;
+    _themeMode = mode;
+    notifyListeners();
+    await _storage.saveThemeMode(mode.name);
+  }
+}

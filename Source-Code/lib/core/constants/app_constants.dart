@@ -1,0 +1,11 @@
+/// Application-wide constants for MEASORA.
+abstract final class AppConstants {
+  static const String appName = 'MEASORA';
+  static const String appTagline = 'Precision Measurement & Planning';
+  static const String appVersion = '1.0.0';
+
+  // Local storage keys
+  static const String recordsStorageKey = 'measora_records_v1';
+  static const String themeModeStorageKey = 'measora_theme_mode_v1';
+  static const String unitSystemStorageKey = 'measora_unit_system_v1';
+}
