@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../models/measurement_record.dart';
 import '../providers/measora_controller.dart';
 import '../widgets/section_card.dart';
+import 'daily_discoveries_screen.dart';
 import 'offline_library_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -81,6 +82,41 @@ class SettingsScreen extends StatelessWidget {
                     controller.setThemeMode(selected.first);
                   },
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          SectionCard(
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const DailyDiscoveriesScreen(),
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.notifications_active_outlined,
+                    color: colors.secondary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Daily facts & learning reminders',
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        'Set an optional daily study nudge',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
               ],
             ),
           ),

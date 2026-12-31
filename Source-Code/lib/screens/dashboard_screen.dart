@@ -9,6 +9,7 @@ import '../utils/formatters.dart';
 import '../widgets/measora_logo.dart';
 import '../widgets/metric_tile.dart';
 import '../widgets/section_card.dart';
+import 'daily_discoveries_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -288,12 +289,13 @@ class DashboardScreen extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              Text(
-                'Tap to explore',
-                style: textTheme.bodySmall?.copyWith(
-                  color: colors.secondary,
-                  fontWeight: FontWeight.w600,
+              TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DailyDiscoveriesScreen(),
+                  ),
                 ),
+                child: const Text('See all'),
               ),
             ],
           ),

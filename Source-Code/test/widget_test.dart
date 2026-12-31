@@ -3,11 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:measora/app.dart';
 import 'package:measora/core/result/app_result.dart';
 import 'package:measora/models/conversion_rates.dart';
+import 'package:measora/models/discovery_item.dart';
 import 'package:measora/models/indian_unit_system.dart';
 import 'package:measora/models/measurement_record.dart';
 import 'package:measora/models/saved_collection.dart';
 import 'package:measora/providers/measora_controller.dart';
+import 'package:measora/screens/daily_discoveries_screen.dart';
 import 'package:measora/screens/offline_library_screen.dart';
+import 'package:measora/services/learning_reminder_service.dart';
 import 'package:measora/services/local_storage_service.dart';
 import 'package:measora/services/offline_pack_service.dart';
 import 'package:measora/utils/formatters.dart';
@@ -334,5 +337,26 @@ void main() {
     expect(find.text('Infographics & Diagrams'), findsOneWidget);
     expect(find.text('Historical Instrument Models'), findsOneWidget);
     expect(OfflinePackService.catalog.length, 4);
+  });
+
+  testWidgets('DailyDiscoveriesScreen shows fact of the day and reminders',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: DailyDiscoveriesScreen()),
+    );
+    expect(find.text('Learning Reminders'), findsOneWidget);
+    expect(find.text('INTERESTING FACTS'), findsOneWidget);
+    expect(find.text('FEATURED DISCOVERIES'), findsOneWidget);
+
+    final fact = DiscoveryCatalog.dailyFactForDate(DateTime(2026, 12, 31));
+    expect(fact.headline, isNotEmpty);
+
+    const prefs = LearningReminderPrefs(
+      enabled: true,
+      hour: 19,
+      minute: 30,
+      topicFocus: 'Mixed',
+    );
+    expect(prefs.formattedTime, '7:30 PM');
   });
 }
