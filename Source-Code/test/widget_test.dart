@@ -93,7 +93,9 @@ void main() {
 
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();
-    expect(find.text('Metric vs. Imperial conversions'), findsOneWidget);
+    expect(find.text('VISUAL LEARNING HUB'), findsOneWidget);
+    expect(find.text('From Angula to Yojana'), findsOneWidget);
+    expect(find.text('Comparing Traditional Land Units'), findsOneWidget);
 
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();

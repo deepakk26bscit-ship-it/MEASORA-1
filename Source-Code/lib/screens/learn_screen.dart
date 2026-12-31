@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/brand_identity.dart';
 import '../widgets/section_card.dart';
+import '../widgets/visual_diagrams.dart';
 
-/// Practical reference guides and precision measurement tips.
+/// Interactive visual learning hub with animated infographics, diagrams,
+/// and practical measurement guides.
 class LearnScreen extends StatelessWidget {
   const LearnScreen({super.key});
 
@@ -10,22 +13,26 @@ class LearnScreen extends StatelessWidget {
     _GuideItem(
       icon: Icons.straighten,
       title: 'Metric vs. Imperial conversions',
-      body: '1 meter equals 3.2808 feet. 1 liter equals 0.2642 US gallons. 1 kilogram equals 2.2046 pounds.',
+      body:
+          '1 meter equals 3.2808 feet. 1 liter equals 0.2642 US gallons. 1 kilogram equals 2.2046 pounds.',
     ),
     _GuideItem(
       icon: Icons.precision_manufacturing_outlined,
       title: 'Eliminating parallax errors',
-      body: 'Read tape marks or scales straight-on at eye level and repeat critical measurements twice before saving.',
+      body:
+          'Read tape marks or scales straight-on at eye level and repeat critical measurements twice before saving.',
     ),
     _GuideItem(
       icon: Icons.crop_square_outlined,
       title: 'Estimating room & surface area',
-      body: 'Break irregular shapes into simple rectangles, multiply length by width for each, and add the totals together.',
+      body:
+          'Break irregular shapes into simple rectangles, multiply length by width for each, and add the totals together.',
     ),
     _GuideItem(
       icon: Icons.note_alt_outlined,
       title: 'Recording useful notes',
-      body: 'Tag each entry with reference edges, temperature, or surface condition so comparisons remain reliable later.',
+      body:
+          'Tag each entry with reference edges, temperature, or surface condition so comparisons remain reliable later.',
     ),
   ];
 
@@ -36,50 +43,203 @@ class LearnScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Learn')),
-      body: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-        itemCount: _guides.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 12),
-        itemBuilder: (context, index) {
-          final guide = _guides[index];
-          return SectionCard(
-            child: Row(
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+        children: [
+          // Intro banner
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: BrandIdentity.heroGradient,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: BrandIdentity.burnishedGold.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: colors.secondary.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(12),
+                Text(
+                  'VISUAL LEARNING HUB',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: BrandIdentity.champagneGold,
+                    letterSpacing: 1.4,
                   ),
-                  child: Icon(guide.icon, color: colors.secondary, size: 22),
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        guide.title,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        guide.body,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                          height: 1.45,
-                        ),
-                      ),
-                    ],
+                const SizedBox(height: 6),
+                Text(
+                  'Explore animated diagrams & infographics',
+                  style: textTheme.titleLarge?.copyWith(
+                    color: BrandIdentity.warmCream,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Understand classical Indian scales, land area ratios, and solar timekeeping at a glance.',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: BrandIdentity.softCream.withValues(alpha: 0.8),
                   ),
                 ),
               ],
             ),
-          );
-        },
+          ),
+          const SizedBox(height: 18),
+
+          // Infographic 1: Scale Ladder
+          SectionCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'SCALE PROGRESSION',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colors.secondary,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'From Angula to Yojana',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const BodyScaleDiagram(),
+                const SizedBox(height: 8),
+                Text(
+                  'Classical Indian length units scale cleanly from human proportion (finger-width) to regional travel distances.',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Infographic 2: Land Area Comparison
+          SectionCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'AREA INFOGRAPHIC',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colors.secondary,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Comparing Traditional Land Units',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const LandAreaDiagram(),
+                const SizedBox(height: 6),
+                Text(
+                  '100 Cents = 1 Acre · 40 Gunthas = 1 Acre · 1 Ground = 2,400 sq ft.',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Infographic 3: Solar Day Wheel
+          SectionCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'TIMEKEEPING DIAGRAM',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colors.secondary,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'The 24-Hour Prahara & Ghati Wheel',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Center(child: DayWheelDiagram()),
+                const SizedBox(height: 8),
+                Text(
+                  'Gold segments represent 4 daytime praharas (~12h); purple & indigo represent 4 nighttime watches.',
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          Text(
+            'Quick reference guides',
+            style: textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 10),
+          ..._guides.map(
+            (guide) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: SectionCard(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: colors.secondary.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(guide.icon, color: colors.secondary, size: 22),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            guide.title,
+                            style: textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            guide.body,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                              height: 1.45,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
