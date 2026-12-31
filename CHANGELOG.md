@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0234a35] - 2026-12-31 12:41:44 IST
+
+- **Progression**: `29a8b01` --> `70ca429` --> `0234a35`
+- **Old Commit Hash**: `29a8b01` (changelog commit: `70ca429`)
+- **New Commit Hash**: `0234a35`
+- **Timestamp (IST)**: `2026-12-31 12:41:44 IST`
+- **Commit Message**: `feat(dashboard): add learning dashboard with progress charts and achievements`
+
+### Progression Summary
+Created reusable animated progress widgets in progress_charts.dart: OverallProgressRing (circular gold progress gauge), CategoryProgressBar (discipline mastery bars), and AchievementBadgeCard (locked/unlocked milestones).
+Built LearningDashboardScreen showing live overall mastery, 4 quick metric tiles, Mastery by Discipline progress bars, and 6 dynamic achievements driven by MeasoraController state.
+Wired controller into LearnScreen via MeasoraApp and added a prominent Learning Dashboard entry card and AppBar insights icon.
+Expanded widget_test.dart to open Learning Dashboard and verify YOUR JOURNEY, Mastery by Discipline, and Achievements render.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 0234a35 delivers the requested learning dashboard with progress charts and dynamic achievements.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [29a8b01] - 2026-12-31 12:39:31 IST
 
 - **Progression**: `87a25d9` --> `322cc6a` --> `29a8b01`
