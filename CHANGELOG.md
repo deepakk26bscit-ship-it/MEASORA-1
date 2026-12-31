@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [988eb76] - 2026-12-31 12:13:36 IST
+
+- **Progression**: `6ad7d5b` --> `3ad25c4` --> `988eb76`
+- **Old Commit Hash**: `6ad7d5b` (changelog commit: `3ad25c4`)
+- **New Commit Hash**: `988eb76`
+- **Timestamp (IST)**: `2026-12-31 12:13:36 IST`
+- **Commit Message**: `feat(home): add featured measurement and daily discoveries dashboard`
+
+### Progression Summary
+Created DiscoveryCatalog (FeaturedMeasurement and DailyDiscovery models) with curated offline measurement highlights and daily discoveries.
+Redesigned DashboardScreen with a luxury purple-indigo-gold Featured Measurement spotlight card displaying the Golden Ratio (1.618 phi) and quick New measurement action.
+Added a horizontally scrollable Daily discoveries carousel with interactive modal bottom sheets revealing full context for each discovery.
+Updated widget_test.dart to assert that FEATURED MEASUREMENT and Daily discoveries render on the Home dashboard.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 988eb76 delivers the requested Home dashboard featuring a spotlight measurement and interactive daily discoveries carousel.
+All prior commits (setup, branding, premium UI, smooth navigation, onboarding) remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [6ad7d5b] - 2026-12-31 12:05:37 IST
 
 - **Progression**: `1129f8a` --> `a580bd3` --> `6ad7d5b`
