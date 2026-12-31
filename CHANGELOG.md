@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1129f8a] - 2026-12-31 11:48:37 IST
+
+- **Progression**: `938c82f` --> `0fc1f9f` --> `1129f8a`
+- **Old Commit Hash**: `938c82f` (changelog commit: `0fc1f9f`)
+- **New Commit Hash**: `1129f8a`
+- **Timestamp (IST)**: `2026-12-31 11:48:37 IST`
+- **Commit Message**: `feat(nav): implement smooth 5-tab bottom navigation`
+
+### Progression Summary
+Updated AppTab and MeasoraApp to provide smooth 5-tab bottom navigation: Home, Explore, Compare, Learn, and Saved.
+Replaced the static IndexedStack with a swipe-enabled PageView using BouncingScrollPhysics and 320ms easeOutCubic animateToPage transitions synced to a 350ms NavigationBar animation.
+Created ExploreScreen (category browser), CompareScreen (live side-by-side difference & ratio calculator), and LearnScreen (quick reference measurement guides).
+Kept MeasureScreen and SettingsScreen accessible via in-app Navigator routes, renamed HistoryScreen title to Saved, and updated widget tests to verify all five tabs.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 1129f8a implements the requested smooth bottom navigation bar with Home, Explore, Compare, Learn, and Saved destinations.
+All prior commits (setup, branding, and premium UI) remain intact on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [938c82f] - 2026-12-31 11:11:40 IST
 
 - **Progression**: `e687267` --> `42f20ee` --> `938c82f`
