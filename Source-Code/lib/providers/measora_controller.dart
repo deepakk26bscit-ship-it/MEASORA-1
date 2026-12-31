@@ -18,12 +18,14 @@ class MeasoraController extends ChangeNotifier {
   List<MeasurementRecord> _records = const [];
   UnitSystem _unitSystem = UnitSystem.metric;
   ThemeMode _themeMode = ThemeMode.system;
+  bool _hasCompletedOnboarding = false;
   bool _isLoading = false;
   String? _errorMessage;
 
   List<MeasurementRecord> get records => List.unmodifiable(_records);
   UnitSystem get unitSystem => _unitSystem;
   ThemeMode get themeMode => _themeMode;
+  bool get hasCompletedOnboarding => _hasCompletedOnboarding;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
@@ -39,6 +41,7 @@ class MeasoraController extends ChangeNotifier {
       _ => ThemeMode.system,
     };
     _unitSystem = await _storage.loadUnitSystem();
+    _hasCompletedOnboarding = await _storage.loadOnboardingCompleted();
 
     final result = await _storage.loadRecords();
     switch (result) {
@@ -102,5 +105,18 @@ class MeasoraController extends ChangeNotifier {
     _themeMode = mode;
     notifyListeners();
     await _storage.saveThemeMode(mode.name);
+  }
+
+  Future<void> completeOnboarding() async {
+    if (_hasCompletedOnboarding) return;
+    _hasCompletedOnboarding = true;
+    notifyListeners();
+    await _storage.saveOnboardingCompleted(true);
+  }
+
+  Future<void> resetOnboarding() async {
+    _hasCompletedOnboarding = false;
+    notifyListeners();
+    await _storage.saveOnboardingCompleted(false);
   }
 }

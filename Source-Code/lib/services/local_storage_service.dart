@@ -14,6 +14,8 @@ abstract interface class LocalStorageService {
   Future<void> saveThemeMode(String mode);
   Future<UnitSystem> loadUnitSystem();
   Future<void> saveUnitSystem(UnitSystem system);
+  Future<bool> loadOnboardingCompleted();
+  Future<void> saveOnboardingCompleted(bool completed);
 }
 
 /// SharedPreferences-backed implementation of [LocalStorageService].
@@ -83,5 +85,17 @@ class SharedPreferencesStorageService implements LocalStorageService {
   Future<void> saveUnitSystem(UnitSystem system) async {
     final prefs = await _instance();
     await prefs.setString(AppConstants.unitSystemStorageKey, system.name);
+  }
+
+  @override
+  Future<bool> loadOnboardingCompleted() async {
+    final prefs = await _instance();
+    return prefs.getBool(AppConstants.onboardingCompletedStorageKey) ?? false;
+  }
+
+  @override
+  Future<void> saveOnboardingCompleted(bool completed) async {
+    final prefs = await _instance();
+    await prefs.setBool(AppConstants.onboardingCompletedStorageKey, completed);
   }
 }

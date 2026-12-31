@@ -85,6 +85,41 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           SectionCard(
+            onTap: () async {
+              await controller.resetOnboarding();
+              if (context.mounted) {
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              }
+            },
+            child: Row(
+              children: [
+                Icon(Icons.auto_awesome_outlined, color: colors.secondary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Replay onboarding',
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        'Revisit the illustrated welcome tour',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          SectionCard(
             child: Row(
               children: [
                 Icon(Icons.info_outline, color: colors.primary),

@@ -9,6 +9,7 @@ import 'screens/explore_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/measure_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
@@ -18,10 +19,12 @@ class MeasoraApp extends StatefulWidget {
     super.key,
     this.controller,
     this.showSplash = true,
+    this.showOnboarding,
   });
 
   final MeasoraController? controller;
   final bool showSplash;
+  final bool? showOnboarding;
 
   @override
   State<MeasoraApp> createState() => _MeasoraAppState();
@@ -152,6 +155,27 @@ class _MeasoraAppState extends State<MeasoraApp> {
           ),
         );
 
+        final shouldShowOnboarding = widget.showOnboarding ??
+            !_controller.hasCompletedOnboarding;
+
+        final Widget activeHome;
+        if (_isShowingSplash) {
+          activeHome = SplashScreen(
+            key: const ValueKey('splash'),
+            onFinished: () => setState(() => _isShowingSplash = false),
+          );
+        } else if (shouldShowOnboarding) {
+          activeHome = OnboardingScreen(
+            key: const ValueKey('onboarding'),
+            onComplete: () => _controller.completeOnboarding(),
+          );
+        } else {
+          activeHome = KeyedSubtree(
+            key: const ValueKey('shell'),
+            child: shell,
+          );
+        }
+
         return MaterialApp(
           navigatorKey: _navigatorKey,
           title: AppConstants.appName,
@@ -161,15 +185,7 @@ class _MeasoraAppState extends State<MeasoraApp> {
           themeMode: _controller.themeMode,
           home: AnimatedSwitcher(
             duration: const Duration(milliseconds: 350),
-            child: _isShowingSplash
-                ? SplashScreen(
-                    key: const ValueKey('splash'),
-                    onFinished: () => setState(() => _isShowingSplash = false),
-                  )
-                : KeyedSubtree(
-                    key: const ValueKey('shell'),
-                    child: shell,
-                  ),
+            child: activeHome,
           ),
         );
       },

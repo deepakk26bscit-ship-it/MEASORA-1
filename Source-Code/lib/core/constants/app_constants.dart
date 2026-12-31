@@ -8,4 +8,6 @@ abstract final class AppConstants {
   static const String recordsStorageKey = 'measora_records_v1';
   static const String themeModeStorageKey = 'measora_theme_mode_v1';
   static const String unitSystemStorageKey = 'measora_unit_system_v1';
+  static const String onboardingCompletedStorageKey =
+      'measora_onboarding_completed_v1';
 }

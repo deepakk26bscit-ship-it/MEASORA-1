@@ -9,9 +9,13 @@ import 'package:measora/utils/formatters.dart';
 import 'package:measora/widgets/measora_logo.dart';
 
 class _InMemoryStorageService implements LocalStorageService {
+  _InMemoryStorageService({bool onboardingCompleted = false})
+      : _onboardingCompleted = onboardingCompleted;
+
   List<MeasurementRecord> _records = [];
   String? _themeMode;
   UnitSystem _unitSystem = UnitSystem.metric;
+  bool _onboardingCompleted;
 
   @override
   Future<AppResult<List<MeasurementRecord>>> loadRecords() async =>
@@ -34,14 +38,27 @@ class _InMemoryStorageService implements LocalStorageService {
 
   @override
   Future<void> saveUnitSystem(UnitSystem system) async => _unitSystem = system;
+
+  @override
+  Future<bool> loadOnboardingCompleted() async => _onboardingCompleted;
+
+  @override
+  Future<void> saveOnboardingCompleted(bool completed) async =>
+      _onboardingCompleted = completed;
 }
 
 void main() {
   testWidgets('MEASORA app shell renders 5-tab bottom navigation',
       (tester) async {
-    final controller = MeasoraController(storage: _InMemoryStorageService());
+    final controller = MeasoraController(
+      storage: _InMemoryStorageService(onboardingCompleted: true),
+    );
     await tester.pumpWidget(
-      MeasoraApp(controller: controller, showSplash: false),
+      MeasoraApp(
+        controller: controller,
+        showSplash: false,
+        showOnboarding: false,
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -70,9 +87,35 @@ void main() {
     expect(find.text('No saved measurements'), findsOneWidget);
   });
 
+  testWidgets('Onboarding displays animated slides and transitions to shell',
+      (tester) async {
+    final controller = MeasoraController(
+      storage: _InMemoryStorageService(onboardingCompleted: false),
+    );
+    await tester.pumpWidget(
+      MeasoraApp(controller: controller, showSplash: false),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PRECISION FIRST'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('SMART INSIGHTS'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('OFFLINE LIBRARY'), findsOneWidget);
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsOneWidget);
+  });
+
   testWidgets('Splash screen displays branding and transitions to shell',
       (tester) async {
-    final controller = MeasoraController(storage: _InMemoryStorageService());
+    final controller = MeasoraController(
+      storage: _InMemoryStorageService(onboardingCompleted: true),
+    );
     await tester.pumpWidget(MeasoraApp(controller: controller));
 
     expect(find.text('MEASORA'), findsOneWidget);
@@ -103,6 +146,9 @@ void main() {
 
     await controller.setThemeMode(ThemeMode.dark);
     expect(controller.themeMode, ThemeMode.dark);
+
+    await controller.completeOnboarding();
+    expect(controller.hasCompletedOnboarding, isTrue);
 
     await controller.deleteRecord('1');
     expect(controller.records, isEmpty);
