@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3267f4c] - 2026-12-31 12:27:20 IST
+
+- **Progression**: `8fcf28e` --> `a4e0691` --> `3267f4c`
+- **Old Commit Hash**: `8fcf28e` (changelog commit: `a4e0691`)
+- **New Commit Hash**: `3267f4c`
+- **Timestamp (IST)**: `2026-12-31 12:27:20 IST`
+- **Commit Message**: `feat(converter): add interactive traditional-to-modern measurement converter`
+
+### Progression Summary
+Created ConversionCatalog with offline conversion factors for traditional Indian units (Length, Area, Volume, Weight, Time) to and from modern SI/Imperial units.
+Upgraded CompareScreen with a Convert / Compare SegmentedButton toggle, featuring category chips, Traditional <-> Modern dropdowns, Swap direction button, live gold-accented result card, formula readout, and Save conversion action.
+Preserved the existing side-by-side comparison calculator under the Compare mode.
+Added unit tests verifying Ground->sq ft and Ghati->minutes conversion math plus widget tests for the converter and mode toggle.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 3267f4c delivers the requested interactive traditional-to-modern measurement converter inside the Compare & Convert tab.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [8fcf28e] - 2026-12-31 12:25:33 IST
 
 - **Progression**: `e35d156` --> `5753af7` --> `8fcf28e`
