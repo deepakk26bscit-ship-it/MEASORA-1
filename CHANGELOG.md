@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6ad7d5b] - 2026-12-31 12:05:37 IST
+
+- **Progression**: `1129f8a` --> `a580bd3` --> `6ad7d5b`
+- **Old Commit Hash**: `1129f8a` (changelog commit: `a580bd3`)
+- **New Commit Hash**: `6ad7d5b`
+- **Timestamp (IST)**: `2026-12-31 12:05:37 IST`
+- **Commit Message**: `feat(onboarding): add animated onboarding screens with illustrations`
+
+### Progression Summary
+Created OnboardingIllustration with three animated CustomPainter educational artworks: Precision Ruler/Caliper, Side-by-Side Comparison Bars, and Stacked Knowledge Cards with gold checkmark.
+Built OnboardingScreen with swipeable PageView slides, luxury purple/indigo/cream/gold styling, educational fact callouts, animated dot indicators, Skip, Next, and Get Started controls.
+Persisted onboarding completion offline via LocalStorageService and MeasoraController, wired splash -> onboarding -> 5-tab shell routing in MeasoraApp, and added Replay Onboarding in SettingsScreen.
+Expanded widget_test.dart to verify slide progression, completion flow, and controller onboarding state.
+
+### Keylogger Report
+The latest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading up to this milestone.
+Commit 6ad7d5b directly implements the requested attractive onboarding screens with educational illustrations and animations.
+All previous commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [1129f8a] - 2026-12-31 11:48:37 IST
 
 - **Progression**: `938c82f` --> `0fc1f9f` --> `1129f8a`
