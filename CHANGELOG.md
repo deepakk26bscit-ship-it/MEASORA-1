@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [87a25d9] - 2026-12-31 12:38:15 IST
+
+- **Progression**: `654657d` --> `63cd3e8` --> `87a25d9`
+- **Old Commit Hash**: `654657d` (changelog commit: `63cd3e8`)
+- **New Commit Hash**: `87a25d9`
+- **Timestamp (IST)**: `2026-12-31 12:38:15 IST`
+- **Commit Message**: `feat(search): implement global search with suggestions, filters and saved categories`
+
+### Progression Summary
+Added offline persistence for savedCategories and recentSearches across app_constants.dart, local_storage_service.dart, and measora_controller.dart.
+Created GlobalSearchScreen providing unified live search across traditional units, regions, cultural stories, and saved records with scope filter chips (All, Units, Regions, Stories, Saved).
+Added instant suggestion chips, clearable recent searches, and bookmarkable Saved Categories (gold FilterChips) wired directly to local storage.
+Connected GlobalSearchScreen from DashboardScreen via the header search icon and expanded widget_test.dart to verify suggestions and saved categories.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit 87a25d9 delivers global search with suggestions, scope filters, recent history, and saved categories.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [654657d] - 2026-12-31 12:36:51 IST
 
 - **Progression**: `76a438b` --> `0882f0d` --> `654657d`
