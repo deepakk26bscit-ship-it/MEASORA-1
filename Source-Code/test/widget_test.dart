@@ -64,6 +64,8 @@ void main() {
 
     expect(find.text('MEASORA'), findsOneWidget);
     expect(find.byType(MeasoraLogo), findsOneWidget);
+    expect(find.text('FEATURED MEASUREMENT'), findsOneWidget);
+    expect(find.text('Daily discoveries'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Compare'), findsOneWidget);
