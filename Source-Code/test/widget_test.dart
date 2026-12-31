@@ -37,7 +37,8 @@ class _InMemoryStorageService implements LocalStorageService {
 }
 
 void main() {
-  testWidgets('MEASORA app shell renders navigation tabs', (tester) async {
+  testWidgets('MEASORA app shell renders 5-tab bottom navigation',
+      (tester) async {
     final controller = MeasoraController(storage: _InMemoryStorageService());
     await tester.pumpWidget(
       MeasoraApp(controller: controller, showSplash: false),
@@ -47,9 +48,26 @@ void main() {
     expect(find.text('MEASORA'), findsOneWidget);
     expect(find.byType(MeasoraLogo), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Measure'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Compare'), findsOneWidget);
+    expect(find.text('Learn'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
+
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Measurement categories'), findsOneWidget);
+
+    await tester.tap(find.text('Compare'));
+    await tester.pumpAndSettle();
+    expect(find.text('COMPARISON SUMMARY'), findsOneWidget);
+
+    await tester.tap(find.text('Learn'));
+    await tester.pumpAndSettle();
+    expect(find.text('Metric vs. Imperial conversions'), findsOneWidget);
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved measurements'), findsOneWidget);
   });
 
   testWidgets('Splash screen displays branding and transitions to shell',

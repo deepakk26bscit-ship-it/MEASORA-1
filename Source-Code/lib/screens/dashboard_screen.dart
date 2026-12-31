@@ -13,12 +13,14 @@ class DashboardScreen extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onStartMeasure,
-    required this.onOpenHistory,
+    required this.onOpenSaved,
+    this.onOpenSettings,
   });
 
   final MeasoraController controller;
   final VoidCallback onStartMeasure;
-  final VoidCallback onOpenHistory;
+  final VoidCallback onOpenSaved;
+  final VoidCallback? onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -34,24 +36,32 @@ class DashboardScreen extends StatelessWidget {
             children: [
               const MeasoraLogo(size: 46),
               const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppConstants.appName,
-                    style: textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.4,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppConstants.appName,
+                      style: textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.4,
+                      ),
                     ),
-                  ),
-                  Text(
-                    BrandIdentity.tagline,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
+                    Text(
+                      BrandIdentity.tagline,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              if (onOpenSettings != null)
+                IconButton(
+                  tooltip: 'Settings',
+                  onPressed: onOpenSettings,
+                  icon: const Icon(Icons.settings_outlined),
+                ),
             ],
           ),
           const SizedBox(height: 20),
@@ -113,7 +123,7 @@ class DashboardScreen extends StatelessWidget {
                   icon: Icons.inventory_2_outlined,
                   label: 'Saved records',
                   value: '${records.length}',
-                  onTap: onOpenHistory,
+                  onTap: onOpenSaved,
                 ),
               ),
               const SizedBox(width: 12),
@@ -138,7 +148,7 @@ class DashboardScreen extends StatelessWidget {
               ),
               if (records.isNotEmpty)
                 TextButton(
-                  onPressed: onOpenHistory,
+                  onPressed: onOpenSaved,
                   child: const Text('View all'),
                 ),
             ],

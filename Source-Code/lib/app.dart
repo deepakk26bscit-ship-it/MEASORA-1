@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'core/constants/app_constants.dart';
 import 'providers/measora_controller.dart';
 import 'routes/app_routes.dart';
+import 'screens/compare_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/explore_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/learn_screen.dart';
 import 'screens/measure_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/splash_screen.dart';
@@ -25,6 +28,8 @@ class MeasoraApp extends StatefulWidget {
 }
 
 class _MeasoraAppState extends State<MeasoraApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+  late final PageController _pageController;
   late final MeasoraController _controller;
   late final bool _ownsController;
   AppTab _currentTab = AppTab.home;
@@ -35,12 +40,14 @@ class _MeasoraAppState extends State<MeasoraApp> {
     super.initState();
     _ownsController = widget.controller == null;
     _controller = widget.controller ?? MeasoraController();
+    _pageController = PageController(initialPage: _currentTab.tabIndex);
     _isShowingSplash = widget.showSplash;
     _controller.initialize();
   }
 
   @override
   void dispose() {
+    _pageController.dispose();
     if (_ownsController) {
       _controller.dispose();
     }
@@ -48,7 +55,31 @@ class _MeasoraAppState extends State<MeasoraApp> {
   }
 
   void _goToTab(AppTab tab) {
+    if (_currentTab == tab) return;
     setState(() => _currentTab = tab);
+    if (_pageController.hasClients) {
+      _pageController.animateToPage(
+        tab.tabIndex,
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  void _openMeasure() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => MeasureScreen(controller: _controller),
+      ),
+    );
+  }
+
+  void _openSettings() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => SettingsScreen(controller: _controller),
+      ),
+    );
   }
 
   @override
@@ -59,51 +90,70 @@ class _MeasoraAppState extends State<MeasoraApp> {
         final pages = <Widget>[
           DashboardScreen(
             controller: _controller,
-            onStartMeasure: () => _goToTab(AppTab.measure),
-            onOpenHistory: () => _goToTab(AppTab.history),
+            onStartMeasure: _openMeasure,
+            onOpenSaved: () => _goToTab(AppTab.saved),
+            onOpenSettings: _openSettings,
           ),
-          MeasureScreen(controller: _controller),
+          ExploreScreen(
+            controller: _controller,
+            onStartMeasure: _openMeasure,
+          ),
+          CompareScreen(controller: _controller),
+          const LearnScreen(),
           HistoryScreen(
             controller: _controller,
-            onStartMeasure: () => _goToTab(AppTab.measure),
+            onStartMeasure: _openMeasure,
           ),
-          SettingsScreen(controller: _controller),
         ];
 
         final shell = Scaffold(
-          body: IndexedStack(
-            index: _currentTab.tabIndex,
+          body: PageView(
+            controller: _pageController,
+            physics: const BouncingScrollPhysics(),
+            onPageChanged: (index) {
+              final next = AppTab.values[index];
+              if (next != _currentTab) {
+                setState(() => _currentTab = next);
+              }
+            },
             children: pages,
           ),
           bottomNavigationBar: NavigationBar(
+            animationDuration: const Duration(milliseconds: 350),
             selectedIndex: _currentTab.tabIndex,
             onDestinationSelected: (index) => _goToTab(AppTab.values[index]),
             destinations: const [
               NavigationDestination(
                 icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
+                selectedIcon: Icon(Icons.home_rounded),
                 label: 'Home',
               ),
               NavigationDestination(
-                icon: Icon(Icons.straighten_outlined),
-                selectedIcon: Icon(Icons.straighten),
-                label: 'Measure',
+                icon: Icon(Icons.explore_outlined),
+                selectedIcon: Icon(Icons.explore_rounded),
+                label: 'Explore',
               ),
               NavigationDestination(
-                icon: Icon(Icons.history_outlined),
-                selectedIcon: Icon(Icons.history),
-                label: 'History',
+                icon: Icon(Icons.compare_arrows_outlined),
+                selectedIcon: Icon(Icons.compare_arrows_rounded),
+                label: 'Compare',
               ),
               NavigationDestination(
-                icon: Icon(Icons.settings_outlined),
-                selectedIcon: Icon(Icons.settings),
-                label: 'Settings',
+                icon: Icon(Icons.menu_book_outlined),
+                selectedIcon: Icon(Icons.menu_book_rounded),
+                label: 'Learn',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.bookmark_border_rounded),
+                selectedIcon: Icon(Icons.bookmark_rounded),
+                label: 'Saved',
               ),
             ],
           ),
         );
 
         return MaterialApp(
+          navigatorKey: _navigatorKey,
           title: AppConstants.appName,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
