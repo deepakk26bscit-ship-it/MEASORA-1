@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a780598] - 2026-12-31 12:53:35 IST
+
+- **Progression**: `da69727` --> `79ed6cb` --> `a780598`
+- **Old Commit Hash**: `da69727` (changelog commit: `79ed6cb`)
+- **New Commit Hash**: `a780598`
+- **Timestamp (IST)**: `2026-12-31 12:53:35 IST`
+- **Commit Message**: `feat(cms): add structured content management and update system`
+
+### Progression Summary
+Created ContentEntry (ContentType: unit/story/fact, ContentStatus: published/draft/archived, version, isCustom) with full JSON serialization.
+Built ContentManagerService merging bundled offline catalogs with SharedPreferences overrides, supporting create, edit, version increment, delete custom, reset to defaults, and JSON bundle export.
+Created ContentManagerScreen with live status counters, type & status filter chips, Add/Edit entry dialogs, JSON export preview, and Reset Defaults confirmation, linked from SettingsScreen.
+Added unit and widget tests in widget_test.dart verifying JSON round-trip and ContentManagerScreen rendering.
+
+### Keylogger Report
+The newest keylogger log setup/keylogger/Windows/logs/2026-12-31__11-00-11.log continues to cover the session prompts leading into this milestone.
+Commit a780598 delivers a structured offline CMS system for managing, versioning, and updating educational content.
+All prior commits remain cleanly preserved on origin/main.
+Flutter/Dart SDK is not installed on this machine, so flutter analyze and flutter test could not be executed locally.
+
+---
+
 ## [da69727] - 2026-12-31 12:48:01 IST
 
 - **Progression**: `4dc0748` --> `d6fa417` --> `da69727`
