@@ -162,9 +162,18 @@ void main() {
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();
     expect(find.text('VISUAL LEARNING HUB'), findsOneWidget);
+    expect(find.text('Learning Dashboard'), findsOneWidget);
     expect(find.text('Historical Instrument Lab'), findsOneWidget);
     expect(find.text('From Angula to Yojana'), findsOneWidget);
     expect(find.text('Comparing Traditional Land Units'), findsOneWidget);
+
+    await tester.tap(find.text('Learning Dashboard'));
+    await tester.pumpAndSettle();
+    expect(find.text('YOUR JOURNEY'), findsOneWidget);
+    expect(find.text('Mastery by Discipline'), findsOneWidget);
+    expect(find.text('Achievements'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Historical Instrument Lab'));
     await tester.pumpAndSettle();

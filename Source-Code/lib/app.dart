@@ -115,7 +115,7 @@ class _MeasoraAppState extends State<MeasoraApp> {
             onStartMeasure: _openMeasure,
           ),
           CompareScreen(controller: _controller),
-          const LearnScreen(),
+          LearnScreen(controller: _controller),
           HistoryScreen(
             controller: _controller,
             onStartMeasure: _openMeasure,

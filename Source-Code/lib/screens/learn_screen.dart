@@ -1,16 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../providers/measora_controller.dart';
 import '../theme/brand_identity.dart';
 import '../widgets/section_card.dart';
 import '../widgets/visual_diagrams.dart';
 import 'cultural_stories_screen.dart';
 import 'instrument_lab_screen.dart';
+import 'learning_dashboard_screen.dart';
 import 'quiz_screen.dart';
 
 /// Interactive visual learning hub with animated infographics, diagrams,
 /// and practical measurement guides.
 class LearnScreen extends StatelessWidget {
-  const LearnScreen({super.key});
+  const LearnScreen({super.key, this.controller});
+
+  final MeasoraController? controller;
 
   static const List<_GuideItem> _guides = [
     _GuideItem(
@@ -63,6 +67,16 @@ class LearnScreen extends StatelessWidget {
     );
   }
 
+  void _openDashboard(BuildContext context) {
+    final ctrl = controller;
+    if (ctrl == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningDashboardScreen(controller: ctrl),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -72,6 +86,12 @@ class LearnScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Learn'),
         actions: [
+          if (controller != null)
+            IconButton(
+              tooltip: 'Learning Dashboard',
+              onPressed: () => _openDashboard(context),
+              icon: const Icon(Icons.insights_rounded),
+            ),
           IconButton(
             tooltip: 'Cultural Stories',
             onPressed: () => _openStories(context),
@@ -131,6 +151,51 @@ class LearnScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
+
+          if (controller != null) ...[
+            SectionCard(
+              onTap: () => _openDashboard(context),
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      gradient: BrandIdentity.heroGradient,
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: const Icon(
+                      Icons.insights_rounded,
+                      color: BrandIdentity.champagneGold,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Learning Dashboard',
+                          style: textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          'Progress charts, mastery bars & badges',
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
 
           // Instrument Lab entry card
           SectionCard(
