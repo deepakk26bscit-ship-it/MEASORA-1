@@ -74,7 +74,8 @@ void main() {
 
     await tester.tap(find.text('Explore'));
     await tester.pumpAndSettle();
-    expect(find.text('Measurement categories'), findsOneWidget);
+    expect(find.text('Indian Measurement Library'), findsOneWidget);
+    expect(find.text('Angula'), findsOneWidget);
 
     await tester.tap(find.text('Compare'));
     await tester.pumpAndSettle();
